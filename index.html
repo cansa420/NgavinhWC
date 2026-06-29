@@ -1,0 +1,3287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dự đoán kết quả World Cup 2026 cùng nhóm bạn bè. Xem lịch thi đấu, đặt dự đoán và theo dõi bảng xếp hạng.">
+<title>⚽ Dự Đoán World Cup 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;
+  --s1:rgba(255,255,255,.03);--s2:rgba(255,255,255,.06);--s3:rgba(255,255,255,.1);
+  --b1:rgba(255,255,255,.1);--b2:rgba(255,255,255,.2);
+  --gold:#FFD700;--gold2:#F59E0B;--gdim:rgba(255,215,0,.15);
+  --blue:#3B82F6;--cyan:#06B6D4;--green:#10B981;--red:#EF4444;--purple:#8B5CF6;
+  --t1:#F8FAFC;--t2:rgba(248,250,252,.7);--t3:rgba(248,250,252,.4);--t4:rgba(248,250,252,.2);
+  --r:16px;--rs:10px;--sh:0 8px 32px rgba(255,255,255,.3);
+  --glass-bg:rgba(255,255,255,.02);
+  --glass-border:rgba(255,255,255,.05);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg, #020617, #0f172a, #064e3b);background-attachment:fixed;color:var(--t1);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 15% 0%,rgba(42,57,141,.03) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 85% 100%,rgba(42,57,141,.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+#app{position:relative;z-index:1}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.7);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+/* Dark Header Overrides */
+.hdr .logo-name{font-size:17px;font-weight:800;background:linear-gradient(135deg,#FFD700,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr .logo-sub{font-size:10px;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;display:block;margin-top:-2px}
+.hdr .user-wrap label{color:var(--t2)}
+.hdr select{background:var(--s2);color:var(--t1);border:1px solid var(--b2)}
+.hdr select option{background:var(--bg2);color:#fff}
+.hdr .sync-btn{background:var(--s1);color:var(--t3);border:1px solid var(--b1)}
+.hdr .nav-btn{color:var(--t3)}
+.hdr .nav-btn:hover{background:var(--s2);color:var(--t1)}
+.hdr .nav-btn.active{background:var(--gdim);border-color:rgba(255,215,0,.25);color:var(--gold)}
+
+.hdr-top{display:flex;align-items:center;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none}
+.logo-icon{font-size:26px;animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(42,57,141,.5))}50%{filter:drop-shadow(0 0 18px rgba(42,57,141,.9))}}
+.logo-name{font-size:17px;font-weight:800;background:linear-gradient(135deg,#2A398D,#3CAC3B);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-size:10px;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;display:block;margin-top:-2px}
+.hdr-right{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.user-wrap{display:flex;align-items:center;gap:7px}
+.user-wrap label{font-size:13px;color:var(--t2);white-space:nowrap}
+select{background:var(--s2);border:1px solid var(--b2);color:var(--t1);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:7px 12px;border-radius:var(--rs);cursor:pointer;outline:none;transition:border-color .2s}
+select:focus{border-color:var(--gold)}
+select option{background:var(--bg2)}
+.sync-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--b1);border-radius:20px;background:var(--s1);color:var(--t3);font-family:'Inter',sans-serif;font-size:12px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.sync-btn:hover{border-color:var(--gold);color:var(--gold)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--t4);transition:background .3s}
+.dot.ok{background:var(--green);box-shadow:0 0 6px var(--green)}
+.dot.busy{background:var(--gold);animation:blink .8s ease-in-out infinite}
+.dot.err{background:var(--red)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* NAV */
+.nav{display:flex;gap:4px;padding:6px 20px 8px;overflow-x:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{display:flex;align-items:center;gap:5px;padding:7px 16px;border:1px solid transparent;border-radius:var(--rs);background:transparent;color:var(--t3);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
+.nav-btn:hover{background:var(--s2);color:var(--t1)}
+.nav-btn.active{background:var(--gdim);border-color:rgba(42,57,141,.25);color:var(--gold)}
+
+/* SETUP BANNER */
+.setup{background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(139,92,246,.08));border:1px solid rgba(59,130,246,.25);border-radius:var(--r);padding:16px 20px;margin:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.setup.hidden{display:none}
+.setup h3{font-size:15px;font-weight:700;margin-bottom:3px}
+.setup p{font-size:12px;color:var(--t2)}
+.setup-btns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn{padding:9px 18px;border:none;border-radius:var(--rs);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(255,215,0,.3)}
+.btn-ghost{background:var(--s2);color:var(--t2);border:1px solid var(--b2)}
+.btn-ghost:hover{color:var(--t1)}
+
+/* MAIN */
+main{max-width:1280px;margin:0 auto;padding:20px}
+.view{display:none}.view.active{display:block}
+
+/* SECTION HEADER */
+.sec-hdr{margin-bottom:18px}
+.sec-title{font-size:22px;font-weight:800;margin-bottom:3px}
+.sec-sub{font-size:13px;color:var(--t2)}
+
+/* FILTERS */
+.filters{margin-bottom:16px;display:flex;flex-direction:column;gap:8px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap}
+.ftab{padding:7px 14px;border:1px solid var(--b1);border-radius:20px;background:var(--s1);color:var(--t2);font-family:'Inter',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap}
+.ftab:hover{border-color:var(--b2);color:var(--t1)}
+.ftab.on{background:var(--gdim);border-color:rgba(42,57,141,.4);color:var(--gold)}
+
+/* ROUND GROUP */
+.rg-hdr{display:flex;align-items:center;gap:10px;margin:24px 0 12px}
+.rg-hdr:first-child{margin-top:0}
+.rg-title{font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap}
+.rg-line{flex:1;height:1px;background:var(--b1)}
+.rg-pts{font-size:11px;color:var(--gold);font-weight:700;background:var(--gdim);padding:3px 9px;border-radius:12px;white-space:nowrap}
+
+/* MATCH GRID */
+.match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+
+/* MATCH CARD */
+.mc{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:18px;transition:all .3s;position:relative;overflow:hidden}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--b2),transparent)}
+.mc:hover{border-color:var(--b2);transform:translateY(-2px);box-shadow:var(--sh)}
+.mc.done{border-color:rgba(16,185,129,.15)}
+.mc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.mc-badge{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:12px;background:var(--gdim);color:var(--gold2)}
+.mc-badge.ko{background:rgba(139,92,246,.15);color:#A78BFA}
+.mc-badge.final{background:rgba(249,115,22,.15);color:#FB923C}
+.mc-meta{text-align:right}
+.mc-date{font-size:11px;color:var(--t2)}
+.mc-grp{font-size:10px;color:var(--t3);margin-top:2px}
+.mc-teams{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0}
+.team{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0}
+.flag{font-size:34px;line-height:1}
+.f-img{width:22px;height:16px;border-radius:2px;display:inline-block;vertical-align:middle;margin-right:4px;object-fit:cover;box-shadow:0 1px 3px rgba(255,255,255,0.3)}
+.team .flag .f-img{width:54px;height:38px;border-radius:4px;display:block;margin:0 auto;box-shadow:0 4px 10px rgba(255,255,255,0.5)}
+.op .f-img{width:11px;height:8px;margin-right:3px;border-radius:1px}
+.tname{font-size:12px;font-weight:600;text-align:center;color:var(--t1);word-break:break-word}
+.mc-vs{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
+.vs-lbl{font-size:10px;font-weight:700;color:var(--t4);letter-spacing:2px}
+.score{font-size:21px;font-weight:800;color:var(--t1);letter-spacing:2px}
+
+/* PREDICT BUTTONS */
+.pred-wrap{margin-top:14px}
+.pred-lbl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+.pred-btns{display:grid;grid-template-columns:1fr auto 1fr;gap:7px}
+.pb{padding:9px 7px;border:1px solid var(--b2);border-radius:var(--rs);background:var(--s2);color:var(--t2);font-family:'Inter',sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb:hover:not(:disabled){border-color:var(--gold);color:var(--gold);background:var(--gdim)}
+.pb.sel{border-color:var(--gold);background:var(--gdim);color:var(--gold);box-shadow:0 0 10px rgba(42,57,141,.18)}
+.pb.win{border-color:var(--green);background:rgba(16,185,129,.12);color:var(--green)}
+.pb.lose{border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.07);color:rgba(239,68,68,.6);text-decoration:line-through}
+.pb:disabled{cursor:not-allowed;opacity:.55}
+.pb-draw{padding:9px 10px;font-size:10px}
+.lock-note{font-size:11px;color:var(--t3);margin-top:6px;display:flex;align-items:center;gap:4px}
+.res-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--b1)}
+.res-lbl{font-size:12px;color:var(--t2)}
+.res-lbl strong{color:var(--green)}
+.outcome{font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px}
+.outcome.win{background:rgba(16,185,129,.15);color:var(--green)}
+.outcome.lose{background:rgba(239,68,68,.1);color:var(--red)}
+.outcome.pend{background:var(--s2);color:var(--t3)}
+
+/* OTHERS PREDICTIONS */
+.others{margin-top:10px;padding:9px 11px;background:rgba(255,255,255,.05);border-radius:var(--rs);border:1px solid var(--b1)}
+.others-lbl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+.others-list{display:flex;flex-wrap:wrap;gap:5px}
+.op{font-size:11px;padding:3px 8px;border-radius:8px;background:var(--s2);color:var(--t2);border:1px solid var(--b1)}
+.op.win{background:rgba(16,185,129,.1);color:var(--green);border-color:rgba(16,185,129,.2)}
+.op.lose{background:rgba(239,68,68,.07);color:rgba(239,68,68,.6);border-color:rgba(239,68,68,.12)}
+
+/* LEADERBOARD */
+.lb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.stat{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:18px;text-align:center}
+.stat-v{font-size:32px;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-l{font-size:12px;color:var(--t2);margin-top:3px}
+.pts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:20px}
+.pts-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);padding:11px;text-align:center}
+.pts-v{font-size:18px;font-weight:800;color:var(--gold)}
+.pts-r{font-size:10px;color:var(--t3);margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+.lb-list{display:flex;flex-direction:column;gap:10px}
+.lb-item{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:14px 18px;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;cursor:pointer;transition:all .3s}
+.lb-item:hover{border-color:var(--b2);background:var(--s2)}
+.lb-item.t1{border-color:rgba(42,57,141,.3);background:linear-gradient(135deg,rgba(42,57,141,.06),transparent)}
+.lb-item.t2{border-color:rgba(192,192,192,.22)}
+.lb-item.t3{border-color:rgba(205,127,50,.22)}
+.rank{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.r1{background:linear-gradient(135deg,#FFD700,#FFC107);color:#000;font-size:22px}
+.r2{background:linear-gradient(135deg,#C0C0C0,#A8A8A8);color:#000}
+.r3{background:linear-gradient(135deg,#CD7F32,#B5551A);color:#fff}
+.rn{background:var(--s2);color:var(--t2);font-size:15px}
+.lb-info{}
+.lb-name{font-size:15px;font-weight:700;margin-bottom:7px}
+.lb-bar-bg{height:5px;background:var(--s2);border-radius:3px;overflow:hidden}
+.lb-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width 1.2s cubic-bezier(.4,0,.2,1);width:0}
+.t1 .lb-bar{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.lb-detail{font-size:11px;color:var(--t3);margin-top:5px}
+.lb-pts{text-align:right}
+.lb-score{font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lb-ptsLabel{font-size:11px;color:var(--t3)}
+
+/* SCHEDULE TABLE */
+.sch-wrap{overflow-x:auto;overflow-y:auto;max-height:75vh;margin-bottom:20px;border-radius:var(--rs);box-shadow:0 0 0 1px var(--b1)}
+.sch-tbl{width:100%;border-collapse:collapse;min-width:700px}
+.sch-tbl th{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.02);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:12px 10px;text-align:left;font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;border-bottom:2px solid var(--b2)}
+.sch-tbl th::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--b2)}
+.sch-tbl td{padding:10px 10px;font-size:12px;color:var(--t2);background:var(--s1);border-bottom:1px solid var(--b1);transition:background .2s}
+.sch-tbl tr:hover td{background:var(--s2)}
+.tc{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--t1)}
+.tc .tf{font-size:17px}
+.sch-pred .f-img{width:10px;height:7px;margin:0 2px 0 0;vertical-align:middle;border-radius:1px}
+.sch-pred{font-size:11px}
+
+/* SETTINGS */
+.set-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:24px;max-width:600px}
+.set-title{font-size:17px;font-weight:700;margin-bottom:6px}
+.set-desc{font-size:13px;color:var(--t2);margin-bottom:20px;line-height:1.6}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:11px;margin-bottom:14px;font-size:13px;color:var(--t2);line-height:1.6}
+.steps li::before{content:counter(s);min-width:22px;height:22px;border-radius:50%;background:var(--gdim);color:var(--gold);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.form-g{margin-bottom:18px}
+.form-l{font-size:12px;font-weight:600;color:var(--t2);margin-bottom:7px;display:block}
+.form-i{width:100%;padding:10px 14px;background:var(--bg2);border:1px solid var(--b2);border-radius:var(--rs);color:var(--t1);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
+.form-i:focus{border-color:var(--gold)}
+.form-h{font-size:11px;color:var(--t3);margin-top:5px;line-height:1.5}
+code{background:var(--s2);padding:2px 7px;border-radius:5px;font-family:monospace;font-size:12px;color:var(--cyan)}
+#conn-status{margin-top:14px;font-size:13px;color:var(--t2)}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+.toast{padding:11px 18px;border-radius:var(--rs);font-size:13px;font-weight:500;max-width:300px;animation:toastIn .3s ease;display:flex;align-items:center;gap:8px}
+@keyframes toastIn{from{transform:translateX(80px);opacity:0}to{transform:translateX(0);opacity:1}}
+.toast.ok{background:rgba(16,185,129,.92);color:#fff}
+.toast.err{background:rgba(239,68,68,.92);color:#fff}
+.toast.inf{background:rgba(59,130,246,.92);color:#fff}
+
+/* LOADING */
+.spinner-wrap{display:flex;justify-content:center;align-items:center;padding:50px;gap:10px;color:var(--t3);flex-direction:column}
+.spinner{width:36px;height:36px;border:3px solid var(--b2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* EMPTY */
+.empty{text-align:center;padding:50px 20px;color:var(--t3)}
+.empty .ei{font-size:44px;margin-bottom:14px}
+.empty h3{font-size:16px;font-weight:600;color:var(--t2);margin-bottom:7px}
+
+/* UPCOMING */
+.upcoming-sec { margin-bottom: 24px; position: relative; }
+.upcoming-hdr { font-size: 15px; font-weight: 600; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.upcoming-scroll { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; margin: -24px -20px -24px; padding: 24px 20px 24px; scroll-behavior: smooth; }
+.upcoming-scroll.dragging { scroll-behavior: auto; scroll-snap-type: none; }
+.upcoming-scroll .mc { min-width: 320px; max-width: 350px; scroll-snap-align: start; flex: 0 0 auto; margin: 0; }
+.upcoming-scroll::-webkit-scrollbar { height: 0px; } /* Ẩn scrollbar để nhìn sạch sẽ hơn */
+.uc-btn { position: absolute; top: 55%; transform: translateY(-50%); width: 36px; height: 36px; background: var(--b3); border: 1px solid var(--b4); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; font-size: 16px; box-shadow: 0 4px 10px rgba(255,255,255,0.5); transition: all 0.2s; }
+.uc-btn:hover { background: var(--b4); transform: translateY(-50%) scale(1.1); color: #fff; }
+.uc-btn.left { left: -18px; }
+.uc-btn.right { right: -18px; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .uc-btn { display: none; }
+  .hdr-top{padding:10px 14px}
+  .nav{padding:5px 14px 7px}
+  main{padding:14px}
+  .match-grid{grid-template-columns:1fr}
+  .lb-stats{grid-template-columns:1fr}
+  .flag{font-size:26px}
+  .score{font-size:17px}
+  .lb-item{grid-template-columns:36px 1fr auto;gap:10px;padding:12px 14px}
+}
+@media(max-width:480px){
+  .pts-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}
+}
+/* STREAK BADGE */
+.streak-badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;padding:2px 7px;border-radius:20px;margin-left:6px;vertical-align:middle}
+.streak-hot{background:rgba(251,146,60,.15);color:#fb923c;border:1px solid rgba(251,146,60,.3)}
+.streak-cold{background:rgba(96,165,250,.12);color:#60a5fa;border:1px solid rgba(96,165,250,.3)}
+/* PENALTY CHART */
+.chart-wrap{background:var(--b2);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-top:20px}
+.chart-title{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.chart-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chart-leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2)}
+.chart-leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+chart-canvas{display:block;width:100%;}
+/* COUNTDOWN BANNER */
+.countdown-bar{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(212,175,55,.06));border:1px solid rgba(212,175,55,.25);border-radius:12px;padding:10px 16px;margin-bottom:16px;flex-wrap:wrap}
+.cd-label{font-size:12px;color:var(--t3);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.cd-match{font-size:13px;color:var(--t1);font-weight:700}
+.cd-timer{font-size:22px;font-weight:900;color:var(--gold);letter-spacing:2px;font-variant-numeric:tabular-nums;min-width:90px;text-align:center}
+.cd-unit{display:inline-flex;flex-direction:column;align-items:center;gap:1px;background:rgba(212,175,55,.12);border-radius:6px;padding:4px 8px;min-width:48px}
+.cd-num{font-size:20px;font-weight:900;color:var(--gold);line-height:1}
+.cd-sub{font-size:9px;color:var(--t3);font-weight:600;letter-spacing:.5px}
+.cd-sep{font-size:20px;font-weight:900;color:rgba(212,175,55,.5);margin-bottom:8px}
+/* PROPHET BADGE */
+
+.badge { cursor:help; font-size:14px; margin-left:4px; padding:2px 4px; background:var(--s1); border-radius:4px; border:1px solid var(--b1); }
+.prophet-badge { display:inline; padding:2px 4px; border-radius:4px; }
+
+.prophet-badge.old{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;padding:2px 7px;border-radius:20px;margin-left:6px;background:rgba(139,92,246,.15);color:#a78bfa;border:1px solid rgba(139,92,246,.3)}
+/* EMOJI REACTIONS */
+.react-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0 2px;border-top:1px solid rgba(255,255,255,.06);margin-top:8px}
+.react-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);cursor:pointer;font-size:14px;color:var(--t2);transition:all .15s;user-select:none}
+.react-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.react-btn.active{background:rgba(212,175,55,.15);border-color:rgba(212,175,55,.4);color:var(--gold)}
+.react-count{font-size:11px;font-weight:700}
+/* NEWS SECTION */
+.news-sec{margin:0 0 18px;position:relative}
+/* TEAM STANDINGS */
+.ts-wrap{background:var(--b2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+.ts-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.ts-title{font-size:14px;font-weight:700;color:var(--t1);display:flex;align-items:center;gap:6px}
+.ts-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.ts-tab{padding:3px 10px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--t3);font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
+.ts-tab.on{background:rgba(212,175,55,.15);border-color:var(--gold);color:var(--gold)}
+.ts-table{width:100%;border-collapse:collapse;font-size:12px}
+.ts-table th{color:var(--t3);font-weight:600;padding:4px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--border);font-size:11px}
+.ts-table th:first-child{text-align:left;width:28px}
+.ts-table th:nth-child(2){text-align:left}
+.ts-table td{padding:6px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04);white-space:nowrap}
+.ts-table td:first-child{text-align:center;color:var(--t3);font-weight:700;font-size:11px}
+.ts-table td:nth-child(2){text-align:left}
+.ts-table tr:last-child td{border-bottom:none}
+.ts-table tr:hover td{background:rgba(255,255,255,.03)}
+.ts-team{display:flex;align-items:center;gap:5px;font-weight:600;color:var(--t1)}
+.ts-flag{font-size:16px;line-height:1}
+.ts-pts{font-weight:800;color:var(--gold)}
+.ts-pos-top{color:#10b981}
+.ts-pos-mid{color:var(--t2)}
+.news-hdr{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.5px;margin-bottom:10px}
+.news-hdr .live-dot{width:8px;height:8px;background:#ef4444;border-radius:50%;animation:pulse 1.2s infinite}
+.news-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.news-scroll::-webkit-scrollbar{display:none}
+.news-card{flex:0 0 260px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;transition:all .2s;text-decoration:none;display:block}
+.news-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,255,255,.3)}
+.news-source{font-size:10px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.news-title{font-size:12px;color:var(--t1);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.news-time{font-size:10px;color:var(--t3);margin-top:6px}
+.news-loading{color:var(--t3);font-size:13px;padding:10px 0}
+/* LIVE DETAIL MODAL */
+#live-modal{display:none;position:fixed;inset:0;background:rgba(255,255,255,.5);z-index:9000;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+#live-modal.show{display:flex}
+.live-modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;width:92%;max-width:440px;max-height:85vh;overflow-y:auto;padding:20px}
+.live-modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.live-modal-title{font-size:15px;font-weight:700;color:var(--t1)}
+.live-modal-close{width:32px;height:32px;background:var(--bg3);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:16px;transition:.2s}
+.live-modal-close:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.live-score-big{text-align:center;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:16px}
+.live-teams{display:flex;align-items:center;justify-content:center;gap:16px;font-size:14px;font-weight:700}
+.live-score-num{font-size:36px;font-weight:900;color:var(--gold);padding:0 12px}
+.live-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;border:1px solid rgba(239,68,68,.3);margin-top:6px}
+.live-section-title{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 8px}
+.live-event{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
+.live-event:last-child{border-bottom:none}
+.live-min{width:36px;text-align:center;font-size:12px;font-weight:700;color:var(--gold);background:rgba(212,175,55,.1);border-radius:6px;padding:2px 4px;flex-shrink:0}
+.live-event-icon{font-size:16px;flex-shrink:0}
+.live-event-info{flex:1}
+.live-event-player{font-weight:600;color:var(--t1)}
+.live-event-team{font-size:11px;color:var(--t3)}
+.live-empty{color:var(--t3);font-size:13px;text-align:center;padding:20px 0}
+
+.mc, .stat, .pts-card, .lb-item, .set-card, .ts-wrap, .chart-wrap, .news-card, .setup {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+/* ===== BRACKET ===== */
+#bracket-con {
+  overflow-x: auto; padding: 16px 12px 32px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: rgba(255,215,0,.2) transparent;
+}
+#bracket-con::-webkit-scrollbar { height: 4px; }
+#bracket-con::-webkit-scrollbar-thumb { background: rgba(255,215,0,.25); border-radius:4px; }
+
+.bracket-wrap { min-width: 900px; max-width: 1400px; margin: 0 auto; position: relative; }
+
+/* Round labels */
+.bracket-label-row { display: flex; align-items: center; margin-bottom: 10px; }
+.bk-lbl {
+  flex: 1; text-align: center;
+  font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+  padding: 4px 2px; border-radius: 4px;
+}
+.bk-lbl.lbl-r32 { color: #7eb8f7; background: rgba(126,184,247,.06); }
+.bk-lbl.lbl-r16 { color: #a78bfa; background: rgba(167,139,250,.06); }
+.bk-lbl.lbl-qf  { color: #34d399; background: rgba(52,211,153,.06); }
+.bk-lbl.lbl-sf  { color: #fb923c; background: rgba(251,146,60,.06); }
+.bk-lbl.lbl-c   { color: #fbbf24; background: rgba(251,191,36,.10); flex: 0 0 160px; }
+
+/* Columns */
+.bracket-stage { display: flex; align-items: stretch; gap: 0; }
+.bracket-col {
+  display: flex; flex-direction: column; justify-content: space-around;
+  flex: 1; padding: 0 4px; min-width: 0;
+}
+.bracket-col.col-center {
+  flex: 0 0 160px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px; padding: 0 6px;
+}
+
+/* Each slot = equal height, holds the match card */
+.bk-slot {
+  flex: 1;
+  display: flex; align-items: center;
+  padding: 3px 0;
+  min-height: 52px;
+}
+.bk-slot .bk-match { width: 100%; }
+
+/* Match card */
+.bk-match {
+  background: rgba(18,22,38,0.85);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 9px;
+  overflow: hidden;
+  position: relative;
+  transition: transform .15s, border-color .2s, box-shadow .2s;
+  backdrop-filter: blur(6px);
+}
+.bk-match:hover {
+  transform: scale(1.02);
+  border-color: rgba(255,215,0,0.4);
+  box-shadow: 0 4px 24px rgba(0,0,0,.5), 0 0 0 1px rgba(255,215,0,.1);
+  z-index: 2; position: relative;
+}
+/* Left accent stripe */
+.bk-match::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  border-radius: 9px 0 0 9px;
+}
+.bk-match.rnd-r32::before  { background: linear-gradient(180deg,#93c5fd,#3b82f6); }
+.bk-match.rnd-r16::before  { background: linear-gradient(180deg,#c4b5fd,#7c3aed); }
+.bk-match.rnd-qf::before   { background: linear-gradient(180deg,#6ee7b7,#059669); }
+.bk-match.rnd-sf::before   { background: linear-gradient(180deg,#fdba74,#ea580c); }
+.bk-match.rnd-f::before    { background: linear-gradient(180deg,#fde68a,#d97706); }
+
+.bk-matchid {
+  font-size: 8px; font-weight: 700; letter-spacing: 1px;
+  color: rgba(255,255,255,0.22); padding: 2px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  background: rgba(0,0,0,.18);
+}
+
+.bk-team {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 10px 6px 11px;
+  white-space: nowrap; overflow: hidden; position: relative;
+  transition: background .15s;
+}
+.bk-team + .bk-team { border-top: 1px solid rgba(255,255,255,0.05); }
+.bk-team.winner { background: rgba(255,215,0,.06); }
+.bk-team.loser  { opacity: 0.45; }
+.bk-team.tbd    { opacity: 0.28; }
+
+/* Winner highlight bar */
+.bk-team.winner::after {
+  content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(180deg, transparent, rgba(255,215,0,.7), transparent);
+}
+
+.bk-flag { font-size: 14px; flex-shrink: 0; }
+.bk-name { flex: 1; overflow: hidden; text-overflow: ellipsis; font-size: 11px; font-weight: 600; color: var(--t1); }
+.bk-team.winner .bk-name { color: #ffd700; }
+.bk-team.loser  .bk-name { color: var(--t3); }
+.bk-score { font-size: 13px; font-weight: 800; min-width: 16px; text-align: center; color: rgba(255,255,255,0.3); flex-shrink: 0; }
+.bk-team.winner .bk-score { color: #ffd700; text-shadow: 0 0 8px rgba(255,215,0,.5); }
+
+/* TBD */
+.bk-match.tbd-match { opacity: 0.3; border-style: dashed; }
+
+/* Center — Final */
+.bk-final-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px; width: 156px; }
+.bk-trophy-ring {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,215,0,.15), rgba(255,215,0,.02));
+  border: 2px solid rgba(255,215,0,.4);
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+  box-shadow: 0 0 24px rgba(255,215,0,.25);
+  animation: bk-glow 3s ease-in-out infinite;
+}
+@keyframes bk-glow {
+  0%,100% { box-shadow: 0 0 24px rgba(255,215,0,.25); }
+  50%      { box-shadow: 0 0 40px rgba(255,215,0,.5); }
+}
+.bk-final-card {
+  width: 100%; border-radius: 11px; overflow: hidden;
+  border: 1px solid rgba(255,215,0,.3);
+  background: linear-gradient(135deg, rgba(255,215,0,.09), rgba(20,26,46,.9));
+  box-shadow: 0 6px 28px rgba(0,0,0,.5);
+}
+.bk-final-card::before { background: linear-gradient(180deg,#fde68a,#d97706); }
+.bk-final-label {
+  text-align: center; font-size: 9px; font-weight: 800; letter-spacing: 2px;
+  color: rgba(255,215,0,.75); padding: 5px;
+  background: rgba(255,215,0,.07); border-bottom: 1px solid rgba(255,215,0,.12);
+}
+.bk-final-card .bk-team { padding: 7px 11px 7px 12px; }
+
+.bk-champion-banner {
+  text-align: center; padding: 7px 12px; border-radius: 8px;
+  background: linear-gradient(135deg, rgba(255,215,0,.15), rgba(255,165,0,.04));
+  border: 1px solid rgba(255,215,0,.3); width: 100%;
+  box-shadow: 0 0 16px rgba(255,215,0,.1);
+}
+.bk-champion-sub  { font-size: 8px; color: rgba(255,215,0,.5); letter-spacing: 2px; text-transform: uppercase; }
+.bk-champion-name { font-size: 13px; font-weight: 800; color: #ffd700; margin-top: 2px; }
+
+.bk-3rd-card {
+  width: 100%; border-radius: 9px; overflow: hidden;
+  border: 1px solid rgba(205,127,50,.3);
+  background: linear-gradient(135deg, rgba(205,127,50,.08), rgba(20,26,46,.9));
+}
+.bk-3rd-label {
+  text-align: center; font-size: 9px; font-weight: 800; letter-spacing: 2px;
+  color: rgba(205,127,50,.8); padding: 4px;
+  background: rgba(205,127,50,.06); border-bottom: 1px solid rgba(205,127,50,.12);
+}
+
+/* SVG connector lines */
+.bk-svg { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; }
+
+/* Mobile */
+.bracket-swipe-hint {
+  display: none; text-align: center; font-size: 11px; color: var(--t3); padding: 4px 0 12px;
+}
+.bracket-swipe-hint span { animation: nudge-lr 2s ease-in-out infinite; display: inline-block; }
+@keyframes nudge-lr { 0%,100%{transform:translateX(0)} 50%{transform:translateX(5px)} }
+@media(max-width: 860px) {
+  .bracket-swipe-hint { display: block; }
+  .bracket-wrap { min-width: 800px; }
+}
+
+
+.bk-groups-con {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.bk-grp-card {
+  background: var(--bg2);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.bk-grp-title {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--t1);
+}
+.bk-grp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: var(--t2);
+}
+.bk-grp-table th, .bk-grp-table td {
+  padding: 6px 4px;
+  text-align: center;
+}
+.bk-grp-table th {
+  font-weight: 600;
+  color: var(--t3);
+  border-bottom: 1px solid var(--border);
+}
+.bk-grp-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.bk-grp-table tr:last-child td { border-bottom: none; }
+.bk-grp-table .grp-col-team {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.bk-grp-table .grp-col-team img {
+  width: 16px; height: 12px;
+}
+/* Highlight 1st place */
+.bk-grp-table tr.grp-rank-1 {
+  background: rgba(255, 215, 0, 0.1);
+}
+.bk-grp-table tr.grp-rank-1 td {
+  color: var(--gold);
+  font-weight: 600;
+}
+.bk-grp-table tr.grp-rank-2 {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 1200px) {
+  .bk-groups-con { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .bk-groups-con { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .bk-groups-con { grid-template-columns: 1fr; }
+}
+
+</style></head>
+<body>
+<div id="app">
+
+<!-- SETUP BANNER -->
+<div id="setup-banner" class="setup hidden">
+  <div style="font-size:28px">🔗</div>
+  <div>
+    <h3>Chưa kết nối Google Sheets</h3>
+    <p>Thiết lập Apps Script để mọi người cùng dự đoán và đồng bộ real-time.</p>
+  </div>
+  <div class="setup-btns">
+    <button class="btn btn-gold" onclick="nav('settings')">Thiết lập ngay</button>
+    <button class="btn btn-ghost" onclick="dimsBanner()">Để sau</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="logo">
+      <img class="logo-icon" src="https://assets.football-logos.cc/logos/tournaments/700x700/fifa-world-cup-2026--white.9ba8a004.png" alt="WC26" style="height:38px; width:auto; display:block;">
+      <div>
+        <span class="logo-name">World Cup 2026</span>
+        <span class="logo-sub">Dự Đoán Kết Quả</span>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="user-wrap">
+        <label for="usel">👤</label>
+        <select id="usel" onchange="setUser(this.value)">
+          <option value="">Chọn tên...</option>
+          <option>Mr Thiện</option><option>Mr Hiệp</option><option>Hưng</option>
+          <option>Trung</option><option>Dũng</option><option>Nong</option>
+          <option>Minh</option><option>Toàn</option>
+        </select>
+      </div>
+      <button class="sync-btn" onclick="forceUpdateScores()" title="Tải kết quả từ trang web bóng đá" style="background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3)">
+        <span class="dot" style="background:#10b981;box-shadow:0 0 5px #10b981"></span>
+        <span id="force-txt">Lấy Tỷ Số</span>
+      </button>
+      <button class="sync-btn" onclick="syncAll()" title="Đồng bộ">
+        <span class="dot" id="sdot"></span>
+        <span id="stxt">Offline</span>
+      </button>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nav-btn active" onclick="nav('predict')" id="nav-predict">🎯 Dự Đoán</button>
+    <button class="nav-btn" onclick="nav('bracket')" id="nav-bracket">🏅 Bracket</button>
+    <button class="nav-btn" onclick="nav('board')" id="nav-board">🏆 Bảng Xếp Hạng</button>
+    <button class="nav-btn" onclick="nav('h2h')" id="nav-h2h">⚔️ Đối Đầu</button>
+    <button class="nav-btn" onclick="nav('fun')" id="nav-fun">📊 Thống Kê</button>
+    <button class="nav-btn" onclick="nav('schedule')" id="nav-schedule">📅 Lịch Thi Đấu</button>
+    <button class="nav-btn" onclick="nav('settings')" id="nav-settings">⚙️ Cài Đặt</button>
+  </nav>
+  <!-- COUNTDOWN BANNER -->
+  <div id="countdown-bar" class="countdown-bar" style="display:none;margin:0 16px 4px">
+    <div class="cd-label">⏱ Trận tiếp theo</div>
+    <div class="cd-match" id="cd-match"></div>
+    <div style="display:flex;align-items:center;gap:4px">
+      <div class="cd-unit"><div class="cd-num" id="cd-h">00</div><div class="cd-sub">GIỜ</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cd-m">00</div><div class="cd-sub">PHÚT</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cd-s">00</div><div class="cd-sub">GIÂY</div></div>
+    </div>
+  </div>
+</header>
+
+<div id="toasts" class="toast-wrap"></div>
+
+<main>
+<!-- PREDICT VIEW -->
+<div id="view-predict" class="view active">
+  <div class="sec-hdr">
+    <h1 class="sec-title">🎯 Dự Đoán Kết Quả</h1>
+    <p class="sec-sub" id="pred-sub">Chọn tên của bạn để bắt đầu dự đoán</p>
+  </div>
+  <!-- CẢNH BÁO CHƯ A ĐOÁN -->
+  <div id="warn-box" style="display:none;margin:0 0 16px 0;border-radius:12px;overflow:hidden">
+    <!-- cảnh báo khẩn: sắp khóa trong 24h -->
+    <div id="warn-urgent" style="display:none;background:linear-gradient(135deg,rgba(239,68,68,0.2),rgba(239,68,68,0.05));border:1px solid rgba(239,68,68,0.5);border-radius:12px;padding:14px 16px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:22px;animation:pulse 1s infinite">⚠️</span>
+        <div style="flex:1">
+          <div style="font-weight:700;color:#f87171;font-size:14px" id="warn-urgent-text"></div>
+          <div style="font-size:12px;color:var(--t3);margin-top:3px">Bỏ dự đoán = bị phạt tương đương đoán sai!</div>
+        </div>
+        <button onclick="setSF('open',document.querySelector('#view-predict .filter-row:last-child .ftab'))" style="background:rgba(239,68,68,0.3);border:1px solid rgba(239,68,68,0.5);color:#f87171;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer">Xem ngay →</button>
+      </div>
+    </div>
+    <!-- số trận chưa đoán tổng -->
+    <div id="warn-total" style="display:none;background:linear-gradient(135deg,rgba(250,204,21,0.12),rgba(250,204,21,0.03));border:1px solid rgba(250,204,21,0.3);border-radius:12px;padding:12px 16px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:18px">📝</span>
+        <div style="flex:1;font-size:13px;color:var(--t2)" id="warn-total-text"></div>
+      </div>
+    </div>
+  </div>
+    
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+      <button class="ftab" onclick="const f = document.getElementById('predict-filters'); f.style.display = f.style.display === 'none' ? 'block' : 'none'; this.classList.toggle('on');">
+        <span style="font-size: 16px;">⚙️</span> Bộ lọc
+      </button>
+    </div>
+    <div id="predict-filters" class="filters" style="display:none;">
+      <div class="filter-row" id="rfilters"></div>
+      <div class="filter-row">
+        <button class="ftab" onclick="setSF('all',this)">📋 Tất cả</button>
+        <button class="ftab on" onclick="setSF('open',this)">⏳ Còn dự đoán</button>
+        <button class="ftab" onclick="setSF('pred',this)">✅ Đã dự đoán</button>
+        <button class="ftab" onclick="setSF('done',this)">✅ Có kết quả</button>
+      </div>
+    </div>
+  <div id="match-con"><div class="spinner-wrap"><div class="spinner"></div><span>Đang tải...</span></div></div>
+</div>
+
+
+<!-- BRACKET VIEW -->
+<div id="view-bracket" class="view">
+  <div class="sec-hdr">
+    <h2 class="sec-title">🏅 Knockout Bracket</h2>
+    <p class="sec-sub">Bảng phân nhánh vòng loại trực tiếp – World Cup 2026</p>
+  </div>
+  <div id="bracket-con">
+    <div class="spinner-wrap"><div class="spinner"></div><span>Đang tải...</span></div>
+  </div>
+  <div id="bk-groups-con" class="bk-groups-con"></div>
+</div>
+
+<!-- BOARD VIEW -->
+<div id="view-board" class="view">
+  <div class="sec-hdr">
+    <h2 class="sec-title">🏆 Nhà Zô Địch</h2>
+    <p class="sec-sub">Đoán sai sẽ bị phạt tiền theo từng vòng 💸</p>
+  </div>
+  <div class="filters" style="margin-bottom: 20px;">
+    <div class="filter-row" id="lb-filters"></div>
+  </div>
+  <div class="pts-grid">
+    <div class="pts-card"><div class="pts-v" style="font-size:14px">10 chén</div><div class="pts-r">Vòng bảng</div></div>
+    <div class="pts-card"><div class="pts-v" style="font-size:14px">10 chén</div><div class="pts-r">Vòng 32</div></div>
+    <div class="pts-card"><div class="pts-v" style="font-size:14px">20 chén</div><div class="pts-r">Vòng 16</div></div>
+    <div class="pts-card"><div class="pts-v" style="font-size:14px">30 chén</div><div class="pts-r">Tứ kết</div></div>
+    <div class="pts-card"><div class="pts-v" style="font-size:14px">50 chén</div><div class="pts-r">Bán kết</div></div>
+    <div class="pts-card"><div class="pts-v" style="font-size:14px">50 chén</div><div class="pts-r">Hạng 3</div></div>
+    <div class="pts-card"><div class="pts-v" style="font-size:14px">100 chén</div><div class="pts-r">Chung kết 🏆</div></div>
+  </div>
+  <div class="lb-stats">
+    <div class="stat"><div class="stat-v" id="s-done">0</div><div class="stat-l">Trận đã có kết quả</div></div>
+    <div class="stat"><div class="stat-v" id="s-left">104</div><div class="stat-l">Trận còn lại</div></div>
+    <div class="stat"><div class="stat-v" id="s-max" style="font-size:20px;color:var(--red)">0 chén</div><div class="stat-l">Tổng tiền phạt (All)</div></div>
+  </div>
+
+  <div style="font-size:11px;color:var(--t3);margin-bottom:10px;display:flex;gap:12px;justify-content:center;background:rgba(255,255,255,0.03);padding:8px;border-radius:8px;flex-wrap:wrap">
+    <span>🔮 <b>Tiên tri</b>: Đoán chuẩn nhất</span>
+    <span>🤝 <b>Thánh bắt hòa</b>: Nhiều trận hòa nhất</span>
+    <span>💸 <b>Cây ATM</b>: Đóng quỹ nhiều nhất</span>
+    <span>🤡 <b>Ngược lối</b>: 1 mình đi ngược đám đông</span>
+    <span>🔥 <b>Phong độ</b>: Đoán đúng liên tiếp</span>
+    <span>❄️ <b>Báo thủ</b>: Đoán sai liên tiếp</span>
+    <span>🥇 <b>Vàng</b>: Nhất</span>
+    <span>🥈 <b>Bạc</b>: Nhì</span>
+    <span>🥉 <b>Đồng</b>: Ba</span>
+  </div>
+
+  <div id="lb-list" class="lb-list"><div class="spinner-wrap"><div class="spinner"></div></div></div>
+  
+
+  <div id="penalty-chart-wrap" class="chart-wrap"></div>
+</div>
+
+
+
+<!-- FUN STATS VIEW -->
+<div id="view-fun" class="view">
+  <div class="sec-hdr">
+    <h2 class="sec-title">🏆 Kỷ Lục Vô Tri</h2>
+    <p class="sec-sub">Những thống kê "đau lòng" nhưng có thật</p>
+  </div>
+  <div id="fun-stats-con" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:20px;"><div class="spinner-wrap"><div class="spinner"></div></div></div>
+</div>
+<!-- H2H VIEW -->
+<div id="view-h2h" class="view">
+  <div class="sec-hdr">
+    <h2 class="sec-title">⚔️ Đối Đầu Kịch Tính</h2>
+    <p class="sec-sub">So sánh trực tiếp + Ma trận toàn nhóm</p>
+  </div>
+  <!-- Selector chọn 2 người -->
+  <div style="display:flex;gap:10px;align-items:flex-end;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:16px;flex-wrap:wrap">
+    <div style="flex:1;min-width:120px">
+      <label style="font-size:11px;color:var(--t3);display:block;margin-bottom:6px;font-weight:600">NGƯỜI 1</label>
+      <select id="h2h-u1" onchange="renderH2H()" style="width:100%;background:var(--bg1);border:1px solid var(--border);color:var(--t1);padding:8px 10px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer"></select>
+    </div>
+    <div style="font-size:20px;font-weight:900;color:var(--gold);padding-bottom:8px">VS</div>
+    <div style="flex:1;min-width:120px">
+      <label style="font-size:11px;color:var(--t3);display:block;margin-bottom:6px;font-weight:600">NGƯỜI 2</label>
+      <select id="h2h-u2" onchange="renderH2H()" style="width:100%;background:var(--bg1);border:1px solid var(--border);color:var(--t1);padding:8px 10px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer"></select>
+    </div>
+    <button onclick="h2hRandom()" title="Ghép cặp ngẫu nhiên" style="background:var(--gdim);border:1px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">🎲 Ngẫu nhiên</button>
+  </div>
+  <div id="h2h-con"><div class="spinner-wrap"><div class="spinner"></div></div></div>
+</div>
+
+<!-- SCHEDULE VIEW -->
+<div id="view-schedule" class="view">
+  <div class="sec-hdr">
+    <h2 class="sec-title">📅 Lịch Thi Đấu Đầy Đủ</h2>
+    <p class="sec-sub">104 trận từ vòng bảng đến chung kết</p>
+  </div>
+  <div id="sch-con"><div class="spinner-wrap"><div class="spinner"></div></div></div>
+</div>
+
+<!-- SETTINGS VIEW -->
+<div id="view-settings" class="view">
+  <div class="sec-hdr"><h2 class="sec-title">⚙️ Cài Đặt</h2></div>
+  <div class="set-card" id="setup-manual-box">
+    <div class="set-title">🔗 Kết Nối Google Sheets</div>
+    <p class="set-desc">Để mọi người cùng dự đoán và đồng bộ real-time, bạn cần thiết lập một Google Apps Script làm backend.</p>
+    <div class="form-g">
+      <label class="form-l" for="surl">URL Google Apps Script:</label>
+      <input type="url" id="surl" class="form-i" placeholder="https://script.google.com/macros/s/...">
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="saveUrl()">💾 Lưu & Kết Nối</button>
+      <button class="btn btn-ghost" onclick="testConn()">🧪 Kiểm Tra</button>
+      <button class="btn btn-ghost" onclick="clearUrl()">🗑️ Xóa</button>
+    </div>
+    <div id="conn-status"></div>
+  </div>
+</div>
+</main>
+<!-- PIN MODAL -->
+<div id="pin-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px)">
+  <div style="background:var(--bg2);padding:24px;border-radius:12px;width:90%;max-width:320px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.5);border:1px solid var(--border)">
+    <h3 style="margin:0 0 16px 0;font-size:18px">Nhập mã PIN</h3>
+    <p id="pin-msg" style="color:var(--t3);font-size:14px;margin-bottom:16px"></p>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:20px">
+      <input type="password" id="pin-input" maxlength="4" style="width:100%;text-align:center;font-size:24px;letter-spacing:12px;padding:12px;background:var(--bg1);border:1px solid var(--border);border-radius:8px;color:var(--t1);outline:none" inputmode="numeric" pattern="[0-9]*" onkeyup="if(event.key==='Enter')submitPin()">
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closePinModal()">Hủy</button>
+      <button class="btn btn-gold" style="flex:1" onclick="submitPin()">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE MATCH DETAIL MODAL -->
+<div id="live-modal" onclick="if(event.target===this)closeLiveModal()">
+  <div class="live-modal-box">
+    <div class="live-modal-hdr">
+      <div class="live-modal-title" id="lm-title">Chi tiết trận đấu</div>
+      <div class="live-modal-close" onclick="closeLiveModal()">✕</div>
+    </div>
+    <div id="lm-body"><div class="live-empty">Đang tải...</div></div>
+  </div>
+</div>
+
+</div><!-- #app -->
+
+<script>
+const AUTO_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzUSpNDQRezX9smR_JsZBS0sH5mfoWDk00nflzoVcjkHVVeYoTrhoaLxVOGuMRKYAGw/exec';
+const SID = '1Jz0t0ijeuo588UxbQpsb-w-SOlL6vSdhMIYiA917AkQ';
+const SGID = '1738320877';
+const CSV = `https://docs.google.com/spreadsheets/d/${SID}/export?format=csv&gid=${SGID}`;
+const PROXY = 'https://api.allorigins.win/raw?url=';
+const USERS = ['Mr Thiện','Mr Hiệp','Hưng','Trung','Dũng','Nong','Minh','Toàn'];
+// 🔒 SECURITY: PINs stored as SHA-256 hashes — PINs are: 1111/2222/3333/4444/5555/6666/7777/8888
+const PIN_HASHES = {
+  'Mr Thiện':'0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c',
+  'Mr Hiệp':'edee29f882543b956620b26d0ee0e7e950399b1c4222f5de05e06425b4c995e9',
+  'Hưng':'318aee3fed8c9d040d35a7fc1fa776fb31303833aa2de885354ddf3d44d8fb69',
+  'Trung':'79f06f8fde333461739f220090a23cb2a79f6d714bee100d0e4b4af249294619',
+  'Dũng':'c1f330d0aff31c1c87403f1e4347bcc21aff7c179908723535f2b31723702525',
+  'Nong':'d7697570462f7562b83e81258de0f1e41832e98072e44c36ec8efec46786e24e',
+  'Minh':'41c991eb6a66242c0454191244278183ce58cf4a6bcd372f799e4b9cc01886af',
+  'Toàn':'2926a2731f4b312c08982cacf8061eb14bf65c1a87cc5d70e864e079c6220731'
+};
+// Simple djb2 hash fallback (not secure, only for compatibility)
+function hashSimple(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h)^str.charCodeAt(i);return(h>>>0).toString(16)}
+async function verifyPin(user, pin) {
+  const stored = PIN_HASHES[user];
+  if (!stored) return false;
+  try {
+    const data = new TextEncoder().encode(pin);
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    const hex = Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    return hex === stored;
+  } catch {
+    // Fallback: verify against Apps Script backend
+    if (S.scriptUrl) {
+      try {
+        const r = await fetch(`${S.scriptUrl}?action=verifyPin&user=${encodeURIComponent(user)}&pin=${encodeURIComponent(pin)}`, {signal: AbortSignal.timeout(5000)});
+        const d = await r.json();
+        return d.valid === true;
+      } catch { return false; }
+    }
+    return false;
+  }
+}
+
+const PTS = {'VÒNG BẢNG':10000,'VÒNG 32 ĐỘI':10000,'VÒNG 16 ĐỘI':20000,'TỨ KẾT':30000,'BÁN KẾT':50000,'TRANH HẠNG 3':50000,'CHUNG KẾT':100000};
+function fmtChen(n){return (n/1000).toLocaleString('vi-VN')+' chén'}
+const ROUND_ORDER = ['VÒNG BẢNG','VÒNG 32 ĐỘI','VÒNG 16 ĐỘI','TỨ KẾT','BÁN KẾT','TRANH HẠNG 3','CHUNG KẾT'];
+const ROUND_LABEL = {'VÒNG BẢNG':'Vòng Bảng','VÒNG 32 ĐỘI':'Vòng 32','VÒNG 16 ĐỘI':'Vòng 16','TỨ KẾT':'Tứ Kết','BÁN KẾT':'Bán Kết','TRANH HẠNG 3':'Hạng 3','CHUNG KẾT':'Chung Kết'};
+const FLAGS = {'Mexico':'🇲🇽','South Africa':'🇿🇦','South Korea':'🇰🇷','Czech Republic':'🇨🇿','Canada':'🇨🇦','Bosnia and Herzegovina':'🇧🇦','USA':'🇺🇸','Paraguay':'🇵🇾','Qatar':'🇶🇦','Switzerland':'🇨🇭','Brazil':'🇧🇷','Morocco':'🇲🇦','Haiti':'🇭🇹','Scotland':'🏴󠁧󠁢󠁳󠁣󠁴󠁿','Australia':'🇦🇺','Türkiye':'🇹🇷','Germany':'🇩🇪','Curaçao':'🇨🇼','Netherlands':'🇳🇱','Japan':'🇯🇵','Ivory Coast':'🇨🇮','Ecuador':'🇪🇨','Sweden':'🇸🇪','Tunisia':'🇹🇳','Spain':'🇪🇸','Cabo Verde':'🇨🇻','Belgium':'🇧🇪','Egypt':'🇪🇬','Saudi Arabia':'🇸🇦','Uruguay':'🇺🇾','Iran':'🇮🇷','New Zealand':'🇳🇿','France':'🇫🇷','Senegal':'🇸🇳','Iraq':'🇮🇶','Norway':'🇳🇴','Argentina':'🇦🇷','Algeria':'🇩🇿','Austria':'🇦🇹','Jordan':'🇮🇶','Portugal':'🇵🇹','DR Congo':'🇨🇩','England':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','Croatia':'🇭🇷','Ghana':'🇬🇭','Panama':'🇵🇦','Uzbekistan':'🇺🇿','Colombia':'🇨🇴','Hòa':'🤝'};
+const FLAG_CODES = {'Mexico':'mx','South Africa':'za','South Korea':'kr','Czech Republic':'cz','Canada':'ca','Bosnia and Herzegovina':'ba','USA':'us','Paraguay':'py','Qatar':'qa','Switzerland':'ch','Brazil':'br','Morocco':'ma','Haiti':'ht','Scotland':'gb-sct','Australia':'au','Türkiye':'tr','Germany':'de','Curaçao':'cw','Netherlands':'nl','Japan':'jp','Ivory Coast':'ci','Ecuador':'ec','Sweden':'se','Tunisia':'tn','Spain':'es','Cabo Verde':'cv','Belgium':'be','Egypt':'eg','Saudi Arabia':'sa','Uruguay':'uy','Iran':'ir','New Zealand':'nz','France':'fr','Senegal':'sn','Iraq':'iq','Norway':'no','Argentina':'ar','Algeria':'dz','Austria':'at','Jordan':'jo','Portugal':'pt','DR Congo':'cd','England':'gb-eng','Croatia':'hr','Ghana':'gh','Panama':'pa','Uzbekistan':'uz','Colombia':'co'};
+const MD = [[1,'VÒNG BẢNG','12/06/2026','02:00','11/06/2026','Bảng A','Mexico','South Africa',2,0,'Mexico'],[2,'VÒNG BẢNG','12/06/2026','09:00','11/06/2026','Bảng A','South Korea','Czech Republic',2,1,'South Korea'],[3,'VÒNG BẢNG','13/06/2026','02:00','12/06/2026','Bảng B','Canada','Bosnia and Herzegovina',1,1,'Hòa'],[4,'VÒNG BẢNG','13/06/2026','08:00','12/06/2026','Bảng D','USA','Paraguay',3,1,'USA'],[5,'VÒNG BẢNG','14/06/2026','02:00','13/06/2026','Bảng B','Qatar','Switzerland',1,1,'Hòa'],[6,'VÒNG BẢNG','14/06/2026','05:00','13/06/2026','Bảng C','Brazil','Morocco',1,1,'Hòa'],[7,'VÒNG BẢNG','14/06/2026','08:00','13/06/2026','Bảng C','Haiti','Scotland',0,1,'Scotland'],[8,'VÒNG BẢNG','14/06/2026','11:00','13/06/2026','Bảng D','Australia','Türkiye',2,0,'Australia'],[9,'VÒNG BẢNG','15/06/2026','00:00','14/06/2026','Bảng E','Germany','Curaçao',7,1,'Germany'],[10,'VÒNG BẢNG','15/06/2026','03:00','14/06/2026','Bảng F','Netherlands','Japan',2,2,'Hòa'],[11,'VÒNG BẢNG','15/06/2026','06:00','14/06/2026','Bảng E','Ivory Coast','Ecuador',1,0,'Ivory Coast'],[12,'VÒNG BẢNG','15/06/2026','09:00','14/06/2026','Bảng F','Sweden','Tunisia',2,0,'Sweden'],[13,'VÒNG BẢNG','15/06/2026','23:00','14/06/2026','Bảng H','Spain','Cabo Verde',null,null,null],[14,'VÒNG BẢNG','16/06/2026','02:00','15/06/2026','Bảng G','Belgium','Egypt',null,null,null],[15,'VÒNG BẢNG','16/06/2026','05:00','15/06/2026','Bảng H','Saudi Arabia','Uruguay',null,null,null],[16,'VÒNG BẢNG','16/06/2026','08:00','15/06/2026','Bảng G','Iran','New Zealand',null,null,null],[17,'VÒNG BẢNG','17/06/2026','02:00','16/06/2026','Bảng I','France','Senegal',null,null,null],[18,'VÒNG BẢNG','17/06/2026','05:00','16/06/2026','Bảng I','Iraq','Norway',null,null,null],[19,'VÒNG BẢNG','17/06/2026','08:00','16/06/2026','Bảng J','Argentina','Algeria',null,null,null],[20,'VÒNG BẢNG','17/06/2026','11:00','16/06/2026','Bảng J','Austria','Jordan',null,null,null],[21,'VÒNG BẢNG','18/06/2026','00:00','17/06/2026','Bảng K','Portugal','DR Congo',null,null,null],[22,'VÒNG BẢNG','18/06/2026','03:00','17/06/2026','Bảng L','England','Croatia',null,null,null],[23,'VÒNG BẢNG','18/06/2026','06:00','17/06/2026','Bảng L','Ghana','Panama',null,null,null],[24,'VÒNG BẢNG','18/06/2026','09:00','17/06/2026','Bảng K','Uzbekistan','Colombia',null,null,null],[25,'VÒNG BẢNG','18/06/2026','23:00','17/06/2026','Bảng A','South Africa','Czech Republic',null,null,null],[26,'VÒNG BẢNG','19/06/2026','02:00','18/06/2026','Bảng B','Bosnia and Herzegovina','Switzerland',null,null,null],[27,'VÒNG BẢNG','19/06/2026','05:00','18/06/2026','Bảng B','Canada','Qatar',null,null,null],[28,'VÒNG BẢNG','19/06/2026','08:00','18/06/2026','Bảng A','Mexico','South Korea',null,null,null],[29,'VÒNG BẢNG','20/06/2026','02:00','19/06/2026','Bảng D','USA','Australia',null,null,null],[30,'VÒNG BẢNG','20/06/2026','05:00','19/06/2026','Bảng C','Morocco','Scotland',null,null,null],[31,'VÒNG BẢNG','20/06/2026','07:30','19/06/2026','Bảng C','Brazil','Haiti',null,null,null],[32,'VÒNG BẢNG','20/06/2026','10:00','19/06/2026','Bảng D','Paraguay','Türkiye',null,null,null],[33,'VÒNG BẢNG','21/06/2026','00:00','20/06/2026','Bảng F','Netherlands','Sweden',null,null,null],[34,'VÒNG BẢNG','21/06/2026','03:00','20/06/2026','Bảng E','Germany','Ivory Coast',null,null,null],[35,'VÒNG BẢNG','21/06/2026','07:00','20/06/2026','Bảng E','Curaçao','Ecuador',null,null,null],[36,'VÒNG BẢNG','21/06/2026','11:00','20/06/2026','Bảng F','Japan','Tunisia',null,null,null],[37,'VÒNG BẢNG','21/06/2026','23:00','20/06/2026','Bảng H','Spain','Saudi Arabia',null,null,null],[38,'VÒNG BẢNG','22/06/2026','02:00','21/06/2026','Bảng G','Belgium','Iran',null,null,null],[39,'VÒNG BẢNG','22/06/2026','05:00','21/06/2026','Bảng H','Cabo Verde','Uruguay',null,null,null],[40,'VÒNG BẢNG','22/06/2026','08:00','21/06/2026','Bảng G','Egypt','New Zealand',null,null,null],[41,'VÒNG BẢNG','23/06/2026','00:00','22/06/2026','Bảng J','Argentina','Austria',null,null,null],[42,'VÒNG BẢNG','23/06/2026','04:00','22/06/2026','Bảng I','France','Iraq',null,null,null],[43,'VÒNG BẢNG','23/06/2026','07:00','22/06/2026','Bảng I','Senegal','Norway',null,null,null],[44,'VÒNG BẢNG','23/06/2026','10:00','22/06/2026','Bảng J','Algeria','Jordan',null,null,null],[45,'VÒNG BẢNG','24/06/2026','00:00','23/06/2026','Bảng K','Portugal','Uzbekistan',null,null,null],[46,'VÒNG BẢNG','24/06/2026','03:00','23/06/2026','Bảng L','England','Ghana',null,null,null],[47,'VÒNG BẢNG','24/06/2026','06:00','23/06/2026','Bảng L','Croatia','Panama',null,null,null],[48,'VÒNG BẢNG','24/06/2026','09:00','23/06/2026','Bảng K','DR Congo','Colombia',null,null,null],[49,'VÒNG BẢNG','25/06/2026','02:00','24/06/2026','Bảng B','Canada','Switzerland',null,null,null],[50,'VÒNG BẢNG','25/06/2026','02:00','24/06/2026','Bảng B','Bosnia and Herzegovina','Qatar',null,null,null],[51,'VÒNG BẢNG','25/06/2026','05:00','24/06/2026','Bảng C','Morocco','Haiti',null,null,null],[52,'VÒNG BẢNG','25/06/2026','05:00','24/06/2026','Bảng C','Brazil','Scotland',null,null,null],[53,'VÒNG BẢNG','25/06/2026','08:00','24/06/2026','Bảng A','South Africa','South Korea',null,null,null],[54,'VÒNG BẢNG','25/06/2026','08:00','24/06/2026','Bảng A','Mexico','Czech Republic',null,null,null],[55,'VÒNG BẢNG','26/06/2026','03:00','25/06/2026','Bảng E','Germany','Ecuador',null,null,null],[56,'VÒNG BẢNG','26/06/2026','03:00','25/06/2026','Bảng E','Curaçao','Ivory Coast',null,null,null],[57,'VÒNG BẢNG','26/06/2026','06:00','25/06/2026','Bảng F','Netherlands','Tunisia',null,null,null],[58,'VÒNG BẢNG','26/06/2026','06:00','25/06/2026','Bảng F','Japan','Sweden',null,null,null],[59,'VÒNG BẢNG','26/06/2026','09:00','25/06/2026','Bảng D','USA','Türkiye',null,null,null],[60,'VÒNG BẢNG','26/06/2026','09:00','25/06/2026','Bảng D','Paraguay','Australia',null,null,null],[61,'VÒNG BẢNG','27/06/2026','02:00','26/06/2026','Bảng I','France','Norway',null,null,null],[62,'VÒNG BẢNG','27/06/2026','02:00','26/06/2026','Bảng I','Senegal','Iraq',null,null,null],[63,'VÒNG BẢNG','27/06/2026','07:00','26/06/2026','Bảng H','Spain','Uruguay',null,null,null],[64,'VÒNG BẢNG','27/06/2026','07:00','26/06/2026','Bảng H','Cabo Verde','Saudi Arabia',null,null,null],[65,'VÒNG BẢNG','27/06/2026','10:00','26/06/2026','Bảng G','Belgium','New Zealand',null,null,null],[66,'VÒNG BẢNG','27/06/2026','10:00','26/06/2026','Bảng G','Egypt','Iran',null,null,null],[67,'VÒNG BẢNG','28/06/2026','04:00','27/06/2026','Bảng L','England','Panama',null,null,null],[68,'VÒNG BẢNG','28/06/2026','04:00','27/06/2026','Bảng L','Croatia','Ghana',null,null,null],[69,'VÒNG BẢNG','28/06/2026','06:30','27/06/2026','Bảng K','Portugal','Colombia',null,null,null],[70,'VÒNG BẢNG','28/06/2026','06:30','27/06/2026','Bảng K','DR Congo','Uzbekistan',null,null,null],[71,'VÒNG BẢNG','28/06/2026','09:00','27/06/2026','Bảng J','Argentina','Jordan',null,null,null],[72,'VÒNG BẢNG','28/06/2026','09:00','27/06/2026','Bảng J','Algeria','Austria',null,null,null],[73,'VÒNG 32 ĐỘI','29/06/2026','02:00','28/06/2026','Match 73','Nhất Bảng A','Nhì Bảng B',null,null,null],[74,'VÒNG 32 ĐỘI','30/06/2026','00:00','29/06/2026','Match 76','Nhất Bảng G','Nhì Bảng H',null,null,null],[75,'VÒNG 32 ĐỘI','30/06/2026','03:30','29/06/2026','Match 74','Nhất Bảng C','Nhì Bảng D',null,null,null],[76,'VÒNG 32 ĐỘI','30/06/2026','08:00','29/06/2026','Match 75','Nhất Bảng E','Nhì Bảng F',null,null,null],[77,'VÒNG 32 ĐỘI','01/07/2026','00:00','30/06/2026','Match 78','Nhất Bảng K','Nhì Bảng L',null,null,null],[78,'VÒNG 32 ĐỘI','01/07/2026','04:00','30/06/2026','Match 77','Nhất Bảng I','Nhì Bảng J',null,null,null],[79,'VÒNG 32 ĐỘI','01/07/2026','08:00','30/06/2026','Match 79','Nhì Bảng A','Nhất Bảng B',null,null,null],[80,'VÒNG 32 ĐỘI','01/07/2026','23:00','30/06/2026','Match 80','Nhì Bảng C','Nhất Bảng D',null,null,null],[81,'VÒNG 32 ĐỘI','02/07/2026','03:00','01/07/2026','Match 82','Nhì Bảng G','Nhất Bảng H',null,null,null],[82,'VÒNG 32 ĐỘI','02/07/2026','07:00','01/07/2026','Match 81','Nhì Bảng E','Nhất Bảng F',null,null,null],[83,'VÒNG 32 ĐỘI','03/07/2026','02:00','02/07/2026','Match 84','Nhì Bảng K','Nhất Bảng L',null,null,null],[84,'VÒNG 32 ĐỘI','03/07/2026','06:00','02/07/2026','Match 83','Nhì Bảng I','Nhất Bảng J',null,null,null],[85,'VÒNG 32 ĐỘI','03/07/2026','10:00','02/07/2026','Match 85','Đội 3 Bảng A/B/C','Đội 3 Bảng D/E/F',null,null,null],[86,'VÒNG 32 ĐỘI','04/07/2026','01:00','03/07/2026','Match 88','Đội 3 xuất sắc 3','Đội 3 xuất sắc 4',null,null,null],[87,'VÒNG 32 ĐỘI','04/07/2026','05:00','03/07/2026','Match 86','Đội 3 Bảng G/H/I','Đội 3 Bảng J/K/L',null,null,null],[88,'VÒNG 32 ĐỘI','04/07/2026','08:30','03/07/2026','Match 87','Đội 3 xuất sắc 1','Đội 3 xuất sắc 2',null,null,null],[89,'VÒNG 16 ĐỘI','05/07/2026','00:00','04/07/2026','Match 90','Thắng M75','Thắng M76',null,null,null],[90,'VÒNG 16 ĐỘI','05/07/2026','04:00','04/07/2026','Match 89','Thắng M73','Thắng M74',null,null,null],[91,'VÒNG 16 ĐỘI','06/07/2026','03:00','05/07/2026','Match 91','Thắng M77','Thắng M78',null,null,null],[92,'VÒNG 16 ĐỘI','06/07/2026','07:00','05/07/2026','Match 92','Thắng M79','Thắng M80',null,null,null],[93,'VÒNG 16 ĐỘI','07/07/2026','02:00','06/07/2026','Match 93','Thắng M81','Thắng M82',null,null,null],[94,'VÒNG 16 ĐỘI','07/07/2026','07:00','06/07/2026','Match 94','Thắng M83','Thắng M84',null,null,null],[95,'VÒNG 16 ĐỘI','07/07/2026','23:00','06/07/2026','Match 95','Thắng M85','Thắng M86',null,null,null],[96,'VÒNG 16 ĐỘI','08/07/2026','03:00','07/07/2026','Match 96','Thắng M87','Thắng M88',null,null,null],[97,'TỨ KẾT','10/07/2026','03:00','09/07/2026','Tứ kết 1','Thắng M89','Thắng M90',null,null,null],[98,'TỨ KẾT','11/07/2026','02:00','10/07/2026','Tứ kết 2','Thắng M91','Thắng M92',null,null,null],[99,'TỨ KẾT','12/07/2026','04:00','11/07/2026','Tứ kết 3','Thắng M93','Thắng M94',null,null,null],[100,'TỨ KẾT','12/07/2026','08:00','11/07/2026','Tứ kết 4','Thắng M95','Thắng M96',null,null,null],[101,'BÁN KẾT','15/07/2026','02:00','14/07/2026','Bán kết 1','Thắng TK1','Thắng TK2',null,null,null],[102,'BÁN KẾT','16/07/2026','02:00','15/07/2026','Bán kết 2','Thắng TK3','Thắng TK4',null,null,null],[103,'TRANH HẠNG 3','19/07/2026','04:00','18/07/2026','Hạng 3','Thua BK1','Thua BK2',null,null,null],[104,'CHUNG KẾT','20/07/2026','02:00','19/07/2026','Chung kết','Thắng BK1','Thắng BK2',null,null,null]];
+const EP = {'Mr Thiện':{1:'Mexico',2:'South Korea',3:'Canada',4:'Paraguay',5:'Switzerland',6:'Brazil',7:'Scotland',8:'Hòa',9:'Germany',10:'Hòa',11:'Ivory Coast',12:'Sweden',13:'Spain',14:'Belgium',15:'Uruguay',16:'Hòa',17:'France',18:'Norway',19:'Argentina'},'Mr Hiệp':{1:'Hòa',2:'Hòa',3:'Canada',4:'Hòa',5:'Switzerland',6:'Brazil',7:'Scotland',8:'Hòa',9:'Germany',10:'Hòa',11:'Hòa',12:'Sweden',13:'Spain',14:'Belgium'},'Hưng':{1:'Mexico',2:'Czech Republic',3:'Hòa',4:'Paraguay',5:'Switzerland',6:'Brazil',7:'Scotland',8:'Hòa',9:'Germany',10:'Japan',11:'Ivory Coast',12:'Hòa',13:'Spain',14:'Hòa',15:'Uruguay',16:'Hòa'},'Trung':{1:'Mexico',2:'South Korea',3:'Bosnia and Herzegovina',4:'USA',5:'Qatar',6:'Brazil',7:'Haiti',8:'Australia',9:'Germany',10:'Hòa',11:'Ivory Coast',12:'Sweden',13:'Spain',14:'Hòa',15:'Uruguay',16:'New Zealand',17:'France',18:'Iraq',19:'Argentina',20:'Austria',21:'Portugal',22:'England',23:'Ghana',24:'Colombia',25:'Czech Republic',26:'Switzerland',27:'Hòa',28:'Hòa',29:'USA',30:'Morocco',31:'Brazil',32:'Türkiye',33:'Netherlands',34:'Germany',35:'Curaçao',36:'Japan',37:'Spain',38:'Belgium',39:'Uruguay',40:'Egypt',41:'Argentina',42:'France',43:'Senegal',44:'Algeria',45:'Portugal',46:'England',47:'Croatia',48:'Colombia',49:'Switzerland',50:'Bosnia and Herzegovina',51:'Morocco',52:'Brazil',53:'South Korea',54:'Mexico',55:'Germany',56:'Ivory Coast',57:'Netherlands',58:'Sweden',59:'USA',60:'Australia',61:'France',62:'Senegal',63:'Spain',64:'Saudi Arabia',65:'Belgium',66:'Egypt',67:'England',68:'Croatia',69:'Portugal',70:'Uzbekistan',71:'Argentina',72:'Austria'},'Dũng':{1:'Mexico',2:'South Korea',3:'Canada',4:'Paraguay',5:'Switzerland',6:'Brazil',7:'Scotland',8:'Hòa',9:'Germany',10:'Hòa',11:'Ivory Coast',12:'Sweden',13:'Spain',14:'Belgium',15:'Uruguay',16:'Hòa',17:'France',18:'Norway',19:'Argentina',29:'Australia',30:'Scotland',31:'Brazil',32:'Paraguay',33:'Netherlands',34:'Germany',35:'Ecuador',36:'Japan',37:'Spain',38:'Hòa',39:'Uruguay',40:'Egypt',41:'Argentina',42:'France',43:'Norway',44:'Algeria',45:'Hòa',46:'England',47:'Panama',48:'DR Congo',49:'Switzerland',50:'Qatar',51:'Morocco',52:'Brazil',53:'South Africa',54:'Czech Republic',55:'Germany',56:'Ivory Coast',57:'Netherlands',58:'Sweden',59:'Türkiye',60:'Paraguay',61:'France',62:'Hòa',63:'Spain',64:'Hòa',65:'Belgium',66:'Egypt',67:'England',68:'Ghana',69:'Portugal',70:'Uzbekistan',71:'Jordan',72:'Algeria'},'Nong':{1:'Mexico',2:'Hòa',3:'Canada',4:'USA',5:'Switzerland',6:'Brazil',7:'Scotland',8:'Türkiye',9:'Germany',10:'Netherlands',11:'Hòa',12:'Sweden',13:'Spain',14:'Belgium',15:'Uruguay',16:'Iran',17:'France',18:'Norway',19:'Argentina',20:'Austria',21:'Portugal',22:'England',23:'Ghana',24:'Colombia',25:'Czech Republic',26:'Switzerland',27:'Canada',28:'Mexico'},'Minh':{1:'Hòa',2:'Hòa',3:'Canada',4:'Paraguay',5:'Switzerland',6:'Hòa',7:'Scotland',8:'Hòa',9:'Germany',10:'Netherlands',11:'Hòa',12:'Hòa',13:'Spain',14:'Hòa',15:'Uruguay',16:'Iran',17:'France',18:'Hòa',19:'Argentina',20:'Jordan',21:'Portugal',22:'Hòa',23:'Ghana',24:'Hòa',25:'Czech Republic',26:'Bosnia and Herzegovina',27:'Qatar',28:'South Korea',29:'USA',30:'Morocco',31:'Brazil',32:'Paraguay',33:'Netherlands',34:'Germany',35:'Curaçao',36:'Japan',37:'Spain',38:'Belgium',39:'Cabo Verde',40:'Egypt',41:'Argentina',42:'France',43:'Senegal',44:'Algeria',45:'Portugal',46:'England',47:'Croatia',48:'DR Congo',49:'Canada',50:'Bosnia and Herzegovina',51:'Morocco',52:'Brazil',53:'South Africa',54:'Mexico',55:'Germany',56:'Curaçao',57:'Netherlands',58:'Japan',59:'USA',60:'Paraguay',61:'France',62:'Senegal',63:'Spain',64:'Cabo Verde',65:'Belgium',66:'Egypt',67:'England',68:'Croatia',69:'Portugal',70:'DR Congo',71:'Argentina',72:'Algeria'},'Toàn':{1:'Mexico',2:'Czech Republic',3:'Canada',4:'USA',5:'Switzerland',6:'Brazil',7:'Scotland',8:'Hòa',9:'Germany',10:'Hòa',11:'Ivory Coast',12:'Sweden',13:'Spain',14:'Belgium',15:'Uruguay',16:'Hòa',29:'Australia',30:'Scotland',31:'Haiti',32:'Türkiye',33:'Sweden',34:'Ivory Coast',35:'Ecuador',36:'Tunisia',37:'Saudi Arabia',38:'Iran',39:'Uruguay',40:'New Zealand',41:'Austria',42:'Iraq',43:'Norway',44:'Jordan',45:'Uzbekistan',46:'Ghana',47:'Panama',48:'Colombia',49:'Switzerland',50:'Qatar',51:'Haiti',52:'Scotland',53:'South Korea',54:'Czech Republic',55:'Ecuador',56:'Ivory Coast',57:'Tunisia',58:'Sweden',59:'Türkiye',60:'Australia',61:'Norway',62:'Iraq',63:'Uruguay',64:'Saudi Arabia',65:'New Zealand',66:'Iran',67:'Panama',68:'Ghana',69:'Colombia',70:'Uzbekistan',71:'Jordan',72:'Austria'}};
+let S = {matches:[],preds:{},pendingPreds:{},extraFees:{},userCounts:{},news:[],user:'',scriptUrl:'',view:'predict',rf:'all',sf:'open',lbWeek:'all',syncing:false,groupStandings:{},syncQueue:[]};USERS.forEach(u => {S.preds[u] = {}; S.extraFees[u] = 0;});
+  function getPredResult(m) {
+    if (!m.result) return null;
+    if (m.score1 !== null && m.score2 !== null) {
+      if (m.score1 > m.score2) return m.team1;
+      if (m.score1 < m.score2) return m.team2;
+      return 'Hòa';
+    }
+    return m.result;
+  }
+  function flag(t){
+  const code = FLAG_CODES[t];
+  if(code) return `<img src="https://flagcdn.com/w40/${code}.png" alt="${t}" class="f-img">`;
+  return FLAGS[t]||'🏳️';
+}
+function short(t){if(!t)return '';if(t.length<=10)return t;const w=t.split(' ');return w.length>2?w[0]:t}
+function parseDate(s){if(!s)return null;const[d,m,y]=s.split('/').map(Number);return new Date(y,m-1,d)}
+function getMatchDate(m){
+  if(!m.date||!m.time)return new Date(9999,0,1);
+  const [d,mo,y]=m.date.split('/').map(Number);
+  const [h,min]=m.time.split(':').map(Number);
+  if(isNaN(d)||isNaN(mo)||isNaN(y)||isNaN(h)||isNaN(min))return new Date(9999,0,1);
+  return new Date(y,mo-1,d,h,min,0);
+}
+function isLocked(m){ return getMatchDate(m) < new Date(); }
+function rl(r){return ROUND_LABEL[r]||r}
+function roundBadge(r){if(r==='CHUNG KẾT')return 'final';if(r==='VÒNG BẢNG')return '';return 'ko'}
+function toast(msg,type='inf'){const w=document.getElementById('toasts');const el=document.createElement('div');el.className=`toast ${type}`;el.textContent=(type==='ok'?'✅ ':type==='err'?'❌ ':'ℹ️ ')+msg;w.appendChild(el);setTimeout(()=>el.remove(),4000)}
+function setSyncUI(s,txt){const d=document.getElementById('sdot');if(d){d.className=`dot ${s}`;document.getElementById('stxt').textContent=txt}}
+function initEmbedded(){S.matches=MD.map(r=>({id:r[0],round:r[1],date:r[2],time:r[3],deadline:r[4],group:r[5],team1:r[6],team2:r[7],score1:r[8],score2:r[9],result:r[10]}));USERS.forEach(u=>{S.preds[u]={...EP[u]||{}}})}
+function parseCSV(text){const lines=text.split('');const nm=[],np={};USERS.forEach(u=>np[u]={});for(let i=1;i<lines.length;i++){const cols=lines[i].split(',').map(c=>c.trim().replace(/\r/g,''));if(!cols[0]) continue;
+if (cols[0] === '0' || cols[1] === 'STATUS') {
+   if (!S.statuses) S.statuses = {};
+   USERS.forEach((u,idx) => {
+      const st = cols[12+idx];
+      if(st && st.trim()) S.statuses[u] = st.trim();
+   });
+   continue;
+}
+if(isNaN(+cols[0])) continue;
+const id=+cols[0];nm.push({id,round:cols[1]||'',date:cols[2]||'',time:cols[3]||'',deadline:cols[4]||'',group:cols[5]||'',team1:cols[6]||'',team2:cols[7]||'',score1:cols[9]!==''?+cols[9]:null,score2:cols[10]!==''?+cols[10]:null,result:cols[11]||null});USERS.forEach((u,idx)=>{const p=cols[12+idx];if(p&&p.trim())np[u][id]=p.trim()})}if(nm.length>10){S.matches=nm;USERS.forEach(u=>{S.preds[u]={...S.preds[u],...np[u]}})}}
+async function fetchCSV(){setSyncUI('busy','Đang tải...');let txt=null;try{const r=await fetch(CSV,{signal:AbortSignal.timeout(8000)});if(r.ok)txt=await r.text()}catch{}if(!txt){try{const r=await fetch(PROXY+encodeURIComponent(CSV),{signal:AbortSignal.timeout(12000)});if(r.ok)txt=await r.text()}catch{}}if(txt){parseCSV(txt);return true}return false}
+async function fetchScript(){
+  if(!S.scriptUrl)return false;
+  try{
+    const r=await fetch(S.scriptUrl+'?action=getData',{signal:AbortSignal.timeout(15000)});
+    if(!r.ok)return false;
+    const d=await r.json();
+    if(d.matches&&d.matches.length>10){
+      S.matches=d.matches;
+      if(d.predictions)USERS.forEach(u=>{if(d.predictions[u])S.preds[u]={...S.preds[u],...d.predictions[u]}});
+      if(d.extraFees) S.extraFees = d.extraFees;
+      if(d.userCounts) S.userCounts = d.userCounts;
+      if(d.statuses) S.statuses = d.statuses;
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+async function savePred(matchId,pred){
+  const u=S.user;
+  if(!u)return;
+  S.preds[u][matchId]=pred;
+  try{localStorage.setItem('wc26_p_'+u,JSON.stringify(S.preds[u]))}catch{}
+  if(S.scriptUrl){
+    try{
+      const r=await fetch(`${S.scriptUrl}?action=predict&user=${encodeURIComponent(u)}&matchId=${matchId}&prediction=${encodeURIComponent(pred)}`,{signal:AbortSignal.timeout(10000)});
+      const d=await r.json();
+      if(d.success) toast('Đã lưu dự đoán!','ok');
+      else { toast('Lưu cục bộ (sẽ đồng bộ sau)','inf'); S.syncQueue.push({u,matchId,pred}); }
+    }catch{
+      // Offline: queue for later sync
+      S.syncQueue.push({u,matchId,pred});
+      toast('📴 Đã lưu offline, sẽ đồng bộ khi có mạng','inf');
+    }
+  } else {
+    toast('Đã lưu!','ok');
+  }
+  S.globalRanks=null;render()
+}
+
+async function forceUpdateScores() {
+  if (!S.scriptUrl) return toast('Chưa có kết nối Apps Script', 'err');
+  const txt = document.getElementById('force-txt');
+  const oldTxt = txt.textContent;
+  txt.textContent = 'Đang lấy...';
+  try {
+    const r = await fetch(S.scriptUrl + '?action=updateScores', { signal: AbortSignal.timeout(20000) });
+    const d = await r.json();
+    if (d.success) {
+      toast('Đã cập nhật tỷ số tự động!', 'ok');
+      await syncAll();
+    } else {
+      toast('Lỗi cập nhật: ' + (d.error||'Không xác định'), 'err');
+    }
+  } catch (e) {
+    toast('Lỗi khi gọi API tỷ số', 'err');
+  }
+  txt.textContent = oldTxt;
+}
+
+// ═══════════════════════════════════════════════
+//  LIVE MATCH DETAIL
+// ═══════════════════════════════════════════════
+async function showLiveDetail(matchId){
+  const m=S.matches.find(x=>x.id===matchId);
+  if(!m)return;
+  const now=new Date();
+  const md=getMatchDate(m);
+  const diffMin=(now-md)/60000;
+  const isLive=!m.result&&diffMin>=0&&diffMin<=240; // Tăng lên 240 phút (4 tiếng) để chờ admin chốt kq
+  const isDone=!!m.result;
+  if(!isLive&&!isDone)return; // chưa đá
+
+  document.getElementById('lm-title').textContent=`${m.team1} vs ${m.team2}`;
+  document.getElementById('lm-body').innerHTML='<div class="live-empty">⏳ Đang tải chi tiết...</div>';
+  document.getElementById('live-modal').classList.add('show');
+
+  if(!S.scriptUrl){
+    document.getElementById('lm-body').innerHTML='<div class="live-empty">Cần kết nối Apps Script để xem chi tiết</div>';
+    return;
+  }
+  try{
+    const r=await fetch(`${S.scriptUrl}?action=matchDetail&team1=${encodeURIComponent(m.team1)}&team2=${encodeURIComponent(m.team2)}`,{signal:AbortSignal.timeout(15000)});
+    const d=await r.json();
+    if(d.error){document.getElementById('lm-body').innerHTML=`<div class="live-empty">❌ ${d.error}</div>`;return;}
+    renderLiveDetail(m,d);
+  }catch(e){
+    document.getElementById('lm-body').innerHTML='<div class="live-empty">Không thể tải chi tiết trận đấu</div>';
+  }
+}
+function renderLiveDetail(m,d){
+  const s1=d.score1??'-', s2=d.score2??'-';
+  const status=d.status==='FINISHED'?'Kết thúc':d.status==='IN_PLAY'?'🔴 Live':d.status==='PAUSED'?'Nghỉ giữa hiệp':'Chờ';
+  const goals=d.goals||[];
+  const bookings=d.bookings||[];
+  const noEventsMsg = d.noEvents
+    ? `<div class="live-empty" style="flex-direction:column;gap:6px">
+        <span>🔑 Chưa có API key sự kiện</span>
+        <span style="font-size:11px;color:var(--t3)">Thêm API_SPORTS_KEY vào Apps Script để xem bàn thắng/thẻ phạt</span>
+        <a href="https://www.api-sports.io/" target="_blank" style="font-size:11px;color:var(--gold);text-decoration:none;margin-top:4px">🌐 Lấy key miễn phí tại api-sports.io →</a>
+      </div>`
+    : `<div class="live-empty" style="flex-direction:column;gap:6px">
+        <span>📡 Chưa có sự kiện</span>
+        <a href="https://www.google.com/search?q=${encodeURIComponent(m.team1+' vs '+m.team2+' live')}" target="_blank" style="font-size:11px;color:var(--gold);text-decoration:none;margin-top:4px">🔍 Xem tường thuật Google →</a>
+      </div>`;
+
+  const goalsHtml=goals.length?goals.map(g=>{
+    const icon=g.type==='PENALTY'?'⚽🅿️':'⚽';
+    const min=g.minute+(g.injuryTime?`+${g.injuryTime}`:'');
+    return`<div class="live-event">
+      <div class="live-min">${min}'</div>
+      <div class="live-event-icon">${icon}</div>
+      <div class="live-event-info"><div class="live-event-player">${g.scorer||'?'}</div><div class="live-event-team">${g.team}</div></div>
+    </div>`;
+  }).join(''):noEventsMsg;
+
+  const cardsHtml=bookings.length?bookings.map(b=>{
+    const icon=b.card==='YELLOW_CARD'?'🟨':b.card==='RED_CARD'?'🟥':'🟨🟥';
+    const min=b.minute+(b.injuryTime?`+${b.injuryTime}`:'');
+    return`<div class="live-event">
+      <div class="live-min">${min}'</div>
+      <div class="live-event-icon">${icon}</div>
+      <div class="live-event-info"><div class="live-event-player">${b.player||'?'}</div><div class="live-event-team">${b.team}</div></div>
+    </div>`;
+  }).join(''):'';
+
+  document.getElementById('lm-body').innerHTML=`
+    <div class="live-score-big">
+      <div class="live-teams">
+        <span>${m.team1}</span>
+        <span class="live-score-num">${s1} – ${s2}</span>
+        <span>${m.team2}</span>
+      </div>
+      <div><span class="live-badge">${status}</span></div>
+    </div>
+    <div class="live-section-title">⚽ Bàn thắng</div>
+    ${goalsHtml}
+    ${bookings.length?`<div class="live-section-title">🟨 Thẻ phạt</div>${cardsHtml}`:''}
+  `;
+}
+function closeLiveModal(){document.getElementById('live-modal').classList.remove('show')}
+
+async function syncAll(){
+  if(S.syncing)return;
+  S.syncing=true;setSyncUI('busy','...');
+  
+  // 📤 Flush queue: send pending local predictions before overwriting
+  if(S.syncQueue && S.syncQueue.length > 0 && S.scriptUrl) {
+    const queue = [...S.syncQueue];
+    S.syncQueue = [];
+    await Promise.allSettled(queue.map(({u, matchId, pred}) =>
+      fetch(`${S.scriptUrl}?action=predict&user=${encodeURIComponent(u)}&matchId=${matchId}&prediction=${encodeURIComponent(pred)}`, {signal: AbortSignal.timeout(8000)})
+        .catch(() => { S.syncQueue.push({u, matchId, pred}); }) // re-queue on fail
+    ));
+  }
+  
+  let ok=false;
+  if(S.scriptUrl)ok=await fetchScript();
+  if(!ok)ok=await fetchCSV();
+  S.syncing=false;
+  if(ok){
+    setSyncUI('ok',new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}));
+    S.globalRanks=null;
+    initCountdown();
+    render();
+  } else setSyncUI('err','Offline')
+}
+function render(){if(S.view==='predict')renderMatches();else if(S.view==='board')renderBoard();else if(S.view==='schedule')renderSchedule();else if(S.view==='h2h')renderH2H();else if(S.view==='bracket')renderBracket();else if(S.view==='fun')renderFunStats()}
+function nav(v){document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(el=>el.classList.remove('active'));document.getElementById('view-'+v)?.classList.add('active');document.getElementById('nav-'+v)?.classList.add('active');S.view=v;render()}
+
+// === COUNTDOWN ĐẼ́N TRẬN TIẾP THEO ===
+function startCountdown(){
+  // Tìm trận tiếp theo chưa có kết quả
+  const upcoming=S.matches
+    .filter(m=>!m.result&&m.date&&m.time)
+    .sort((a,b)=>getMatchDate(a)-getMatchDate(b));
+
+  const bar=document.getElementById('countdown-bar');
+  const cdMatch=document.getElementById('cd-match');
+  const cdH=document.getElementById('cd-h');
+  const cdM=document.getElementById('cd-m');
+  const cdS=document.getElementById('cd-s');
+  if(!bar||!cdMatch) return;
+
+  if(!upcoming.length){bar.style.display='none';return;}
+  const next=upcoming[0];
+  const target=getMatchDate(next);
+  const now=Date.now();
+  const diff=target-now;
+
+  if(diff<=0){bar.style.display='none';return;}
+  if(diff>7*24*60*60*1000){bar.style.display='none';return;} // Quá 7 ngày → không hiện
+
+  bar.style.display='flex';
+  cdMatch.textContent=`${next.team1} vs ${next.team2} (${next.date})`;
+  const totalSec=Math.floor(diff/1000);
+  const h=Math.floor(totalSec/3600);
+  const m2=Math.floor((totalSec%3600)/60);
+  const s=totalSec%60;
+  cdH.textContent=String(h).padStart(2,'0');
+  cdM.textContent=String(m2).padStart(2,'0');
+  cdS.textContent=String(s).padStart(2,'0');
+}
+// Khởi động countdown sau khi data load
+function initCountdown(){
+  clearInterval(window._cdInterval);
+  startCountdown();
+  window._cdInterval=setInterval(startCountdown,1000);
+}
+function dimsBanner(){document.getElementById('setup-banner').classList.add('hidden');localStorage.setItem('wc26_nb','1')}
+let pendingUser = null;
+
+function setUser(u){
+  if(u && u !== S.user) {
+    pendingUser = u;
+    const m = document.getElementById('pin-modal');
+    document.getElementById('pin-msg').textContent = `Xác minh tài khoản của [${u}]`;
+    document.getElementById('pin-input').value = '';
+    m.style.display = 'flex';
+    setTimeout(() => document.getElementById('pin-input').focus(), 100);
+    return;
+  }
+  applyUser(u);
+}
+
+function closePinModal(){
+  document.getElementById('pin-modal').style.display = 'none';
+  document.getElementById('usel').value = S.user || '';
+  pendingUser = null;
+}
+
+async function submitPin(){
+  const pin = document.getElementById('pin-input').value;
+  const btn = document.querySelector('#pin-modal .btn-gold');
+  if (btn) { btn.disabled = true; btn.textContent = 'Đang kiểm tra...'; }
+  const ok = await verifyPin(pendingUser, pin);
+  if (btn) { btn.disabled = false; btn.textContent = 'Xác nhận'; }
+  if(!ok) {
+    toast('Mã PIN không đúng!', 'err');
+    document.getElementById('pin-input').value = '';
+    document.getElementById('pin-input').focus();
+    return;
+  }
+  document.getElementById('pin-modal').style.display = 'none';
+  applyUser(pendingUser);
+  pendingUser = null;
+}
+
+function applyUser(u) {
+  renderWarnBox(); // from applyUser
+  S.user=u;localStorage.setItem('wc26_user',u);
+  const el=document.getElementById('pred-sub');
+  if(el) el.textContent=u?`Dự đoán với tư cách: ${u}`:'Chọn tên của bạn để bắt đầu dự đoán';
+  renderMatches();
+}
+
+function loadLocal(){
+  USERS.forEach(u=>{
+    try{const s=localStorage.getItem('wc26_p_'+u);if(s)Object.assign(S.preds[u],JSON.parse(s))}catch{}
+  })
+}
+
+function initFilters(){
+  const c=document.getElementById('rfilters');
+  if(!c)return;
+  c.innerHTML=`<button class="ftab on" onclick="setRF('all',this)">🌍 Tất cả</button>`+
+    ROUND_ORDER.map(r=>`<button class="ftab" onclick="setRF('${r}',this)">${rl(r)}</button>`).join('');
+}
+function setRF(r,btn){S.rf=r;document.querySelectorAll('#rfilters .ftab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderMatches()}
+function setSF(s,btn){S.sf=s;document.querySelectorAll('.filter-row:last-child .ftab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderMatches()}
+
+function renderMatches(){
+  renderWarnBox();
+  if (typeof renderGroupTables === 'function') renderGroupTables();
+  const con=document.getElementById('match-con');
+  if(!con)return;
+
+  let topHtml = '';
+  if(S.rf==='all') {
+    const upcoming = S.matches.filter(m => !m.result).sort((a,b) => getMatchDate(a) - getMatchDate(b)).slice(0, 8);
+    if(upcoming.length) {
+      topHtml = `<div class="upcoming-sec">
+        <div class="upcoming-hdr">🔥 Sắp diễn ra</div>
+        <button class="uc-btn left" onclick="document.querySelector('.upcoming-scroll').scrollBy({left: -334, behavior: 'smooth'})">❮</button>
+        <button class="uc-btn right" onclick="document.querySelector('.upcoming-scroll').scrollBy({left: 334, behavior: 'smooth'})">❯</button>
+        <div class="upcoming-scroll">
+          ${upcoming.map(m => cardHTML(m)).join('')}
+        </div>
+      </div>`;
+    }
+    // BXH Đội tuyển (nhớ tab đang chọn)
+    topHtml += buildTeamStandings(S._standingRound||'all');
+  }
+
+  let ms=S.matches;
+  if(S.rf!=='all')ms=ms.filter(m=>m.round===S.rf);
+  if(S.sf!=='all')ms=ms.filter(m=>{
+    const lk=isLocked(m),done=!!m.result,myP=S.user?S.preds[S.user]?.[m.id]:null;
+    if(S.sf==='open')return !lk&&!done;
+    if(S.sf==='pred')return !!myP;
+    if(S.sf==='done')return done;
+    return true
+  });
+  if(!ms.length){con.innerHTML=topHtml+`<div class="empty"><div class="ei">⚽</div><h3>Không có trận nào</h3><p>Thử thay đổi bộ lọc</p></div>`;return}
+  const grouped={};ms.forEach(m=>{if(!grouped[m.round])grouped[m.round]=[];grouped[m.round].push(m)});
+  const sortedRounds = ROUND_ORDER.filter(r=>grouped[r]).sort((a,b) => {
+    const aDone = grouped[a].every(m => m.result);
+    const bDone = grouped[b].every(m => m.result);
+    if (aDone && !bDone) return 1;
+    if (!aDone && bDone) return -1;
+    return ROUND_ORDER.indexOf(a) - ROUND_ORDER.indexOf(b);
+  });
+  let html='';
+  sortedRounds.forEach(r=>{
+    // Sắp xếp trận trong mỗi vòng theo ngày giờ tăng dần
+    const sortedMs = (grouped[r]||[]).slice().sort((a,b)=>getMatchDate(a)-getMatchDate(b));
+    html+=`<div class="rg-hdr"><span class="rg-title">${rl(r)}</span><div class="rg-line"></div><span class="rg-pts" style="color:var(--red);background:rgba(239,68,68,.1)">Phạt ${fmtChen(PTS[r]||0)}</span></div>`;
+    html+=`<div class="match-grid">${sortedMs.map(m=>cardHTML(m)).join('')}</div>`
+  });
+  con.innerHTML=topHtml+html;
+  // Nếu tin tức đã tải rồi, render lại vì DOM vừa được tạo mới
+  // if(S.news && S.news.length) renderNews();  // đã xóa tin tức
+
+  const slider = document.querySelector('.upcoming-scroll');
+  if(slider) {
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+    slider.addEventListener('mousedown', e => {
+      isDown = true;
+      slider.classList.add('dragging');
+      startX = e.pageX - slider.offsetLeft;
+      scrollLeft = slider.scrollLeft;
+      slider.style.cursor = 'grabbing';
+    });
+    slider.addEventListener('mouseleave', () => { isDown = false; slider.classList.remove('dragging'); slider.style.cursor = 'grab'; });
+    slider.addEventListener('mouseup', () => { isDown = false; slider.classList.remove('dragging'); slider.style.cursor = 'grab'; });
+    slider.addEventListener('mousemove', e => {
+      if(!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - slider.offsetLeft;
+      const walk = (x - startX) * 2.5; // Kéo nhạy hơn 1 chút
+      slider.scrollLeft = scrollLeft - walk;
+    });
+    slider.style.cursor = 'grab';
+  }
+}
+
+function cardHTML(m){
+  const u=S.user,lk=isLocked(m),done=!!m.result;
+  const myP=u?S.preds[u]?.[m.id]||'':'' ;
+  const correct=myP&&done&&myP===getPredResult(m);
+  const f1=flag(m.team1),f2=flag(m.team2);
+  const s1=short(m.team1),s2=short(m.team2);
+
+  let scoreHtml=done&&m.score1!==null?`<div class="score">${m.score1}-${m.score2}</div>`:`<div class="vs-lbl">VS</div>`;
+
+  const pending = S.pendingPreds[m.id];
+  const btnClass=(val)=>{
+    let cls='pb';
+    if(pending === val || (!pending && myP===val)){cls+=' sel';if(done)cls=done&&val===getPredResult(m)?' pb win':' pb lose'}
+    return cls
+  };
+  const dis=lk||!u?'disabled':'';
+  let pred='';
+  if(!done){
+    pred=`<div class="pred-wrap">
+      ${u&&!lk?'<div class="pred-lbl">Dự đoán của bạn:</div>':''}
+      ${lk?'<div class="lock-note">🔒 Đã khoá dự đoán</div>':''}
+      ${!u?'<div class="lock-note">👆 Chọn tên để dự đoán</div>':''}
+      <div class="pred-btns" style="margin-top:8px">
+        <button class="${btnClass(m.team1)}" ${dis} onclick="doPending(${m.id},'${m.team1.replace(/'/g,"\\'")}',this)">${s1}</button>
+        <button class="pb pb-draw${(pending||myP)==='Hòa'?' sel':''}" ${dis} onclick="doPending(${m.id},'Hòa',this)">Hòa</button>
+        <button class="${btnClass(m.team2)}" ${dis} onclick="doPending(${m.id},'${m.team2.replace(/'/g,"\\'")}',this)">${s2}</button>
+      </div>
+      ${pending && pending !== myP ? `<button class="btn btn-gold conf-btn" style="width:100%;margin-top:8px" onclick="confirmPred(${m.id})">Xác nhận: ${pending}</button>` : ''}
+      ${myP&&lk?`<div class="lock-note" style="margin-top:8px">Của bạn: <strong style="color:var(--t1)">${myP}</strong></div>`:''}
+    </div>`;
+  }else{
+    const oc=correct?'win':'lose';
+    let ot='';
+    if(correct) ot=`✅ Đúng! (0 ₫)`;
+    else if(myP) ot=`❌ Sai! Phạt ${fmtChen(PTS[m.round])}`;
+    else ot=`❌ Bỏ thi đấu! Phạt ${fmtChen(PTS[m.round])}`;
+    
+    const b1c=myP===m.team1?(correct?'win':'lose'):'';
+    const bdc=myP==='Hòa'?(correct?'win':'lose'):'';
+    const b2c=myP===m.team2?(correct?'win':'lose'):'';
+    pred=`<div class="pred-wrap">
+      <div class="pred-btns">
+        <button class="pb ${b1c}" disabled>${s1}</button>
+        <button class="pb pb-draw ${bdc}" disabled>Hòa</button>
+        <button class="pb ${b2c}" disabled>${s2}</button>
+      </div>
+      <div class="res-row">
+        <div class="res-lbl">KQ 90p: <strong>${getPredResult(m)==='Hòa'?'🤝 Hòa':flag(getPredResult(m))+' '+getPredResult(m)}</strong>${m.score1!==null?` (${m.score1}-${m.score2})`:''}${m.result && m.result !== getPredResult(m) ? `<br><span style="font-size:11px;color:var(--gold)">Đi tiếp: ${flag(m.result)} ${m.result}</span>` : ''}</div>
+        ${u?`<div class="outcome ${oc}">${ot}</div>`:''}
+      </div>
+    </div>`;
+  }
+
+  const ranks = getGlobalRanks();
+  const icons = ['🥇','🥈','🥉'];
+
+  const others=USERS.map(x=>{
+    const p=S.preds[x]?.[m.id];
+    const rk = ranks[x];
+    const icon = rk <= 3 ? icons[rk-1] + ' ' : '';
+    if (!p) {
+      if (isLocked(m)) {
+        return `<span class="op lose" title="${x}">${icon}${x.split(' ').pop()}: ❌ Bỏ lỡ</span>`;
+      }
+      return null;
+    }
+    const cls=done?(p===getPredResult(m)?'win':'lose'):'';
+    return `<span class="op ${cls}" title="${x}">${icon}${x.split(' ').pop()}: ${p==='Hòa'?'🤝':flag(p)} ${p}</span>`
+  }).filter(Boolean);
+  
+  let c1=0, cd=0, c2=0, tot=0;
+  USERS.forEach(x => {
+    const p = S.preds[x]?.[m.id];
+    if(p === m.team1) c1++;
+    else if(p === 'Hòa') cd++;
+    else if(p === m.team2) c2++;
+    if(p) tot++;
+  });
+  let distHtml = '';
+  if(tot > 0) {
+    const p1 = Math.round(c1/tot*100)||0;
+    const pd = Math.round(cd/tot*100)||0;
+    const p2 = Math.round(c2/tot*100)||0;
+    distHtml = `<div class="pred-dist" style="display:flex;height:4px;border-radius:2px;overflow:hidden;margin-top:8px;margin-bottom:10px;background:var(--b3);opacity:0.8">
+      ${c1>0?`<div style="width:${p1}%;background:#3b82f6" title="${s1}: ${p1}%"></div>`:''}
+      ${cd>0?`<div style="width:${pd}%;background:var(--gold)" title="Hòa: ${pd}%"></div>`:''}
+      ${c2>0?`<div style="width:${p2}%;background:#ef4444" title="${s2}: ${p2}%"></div>`:''}
+    </div>`;
+    const lbls = [];
+    if(c1>0) lbls.push(`${s1} ${p1}%`);
+    if(cd>0) lbls.push(`Hòa ${pd}%`);
+    if(c2>0) lbls.push(`${s2} ${p2}%`);
+    const distText = lbls.join(' - ');
+    var othersHtml=others.length?`<div class="others"><div style="display:flex;justify-content:space-between;align-items:center"><div class="others-lbl" style="margin:0">Dự đoán mọi người</div><div style="font-size:11px;color:var(--t3)">${distText}</div></div>${distHtml}<div class="others-list">${others.join('')}</div></div>`:'';
+  } else {
+    var othersHtml=others.length?`<div class="others"><div class="others-lbl">Dự đoán mọi người</div><div class="others-list">${others.join('')}</div></div>`:'';
+  }
+
+  // Nút xem chi tiết
+  const now2=new Date();
+  const md2=getMatchDate(m);
+  const diffMin2=(now2-md2)/60000;
+  const isLiveNow=!done&&diffMin2>=0&&diffMin2<=240;
+  const detailBtn=(done||isLiveNow)?`<button class="btn btn-ghost" style="width:100%;margin-top:8px;font-size:12px;border-color:rgba(212,175,55,.3);color:var(--gold)" onclick="showLiveDetail(${m.id})">${isLiveNow?'🔴 Xem Live':'📊 Xem chi tiết trận'}</button>`:
+    '';
+
+  return `<div class="mc${done?' done':''} mc-${m.id}">
+    <div class="mc-head">
+      <span class="mc-badge ${roundBadge(m.round)}">${rl(m.round)}</span>
+      <div class="mc-meta"><div class="mc-date">📅 ${m.date} ⏰ ${m.time}</div><div class="mc-grp">${m.group}</div></div>
+    </div>
+    <div class="mc-teams">
+      <div class="team"><div class="flag">${f1}</div><div class="tname">${m.team1}</div></div>
+      <div class="mc-vs">${scoreHtml}</div>
+      <div class="team"><div class="flag">${f2}</div><div class="tname">${m.team2}</div></div>
+    </div>
+    ${pred}${othersHtml}${detailBtn}${done?reactionHTML(m.id):''}
+  </div>`
+}
+// === EMOJI REACTIONS (localStorage) ===
+const REACT_EMOJIS=['🎉','😭','🤣','😱','🔥'];
+function reactionHTML(matchId){
+  let all={};
+  try{all=JSON.parse(localStorage.getItem('wc26_react_'+matchId)||'{}');}catch{}
+  const myReact=S.user?all[S.user]||'':'';
+  const counts={};
+  REACT_EMOJIS.forEach(e=>counts[e]=0);
+  Object.values(all).forEach(e=>{if(counts[e]!==undefined)counts[e]++;});
+  const btns=REACT_EMOJIS.map(e=>{
+    const n=counts[e];
+    const active=myReact===e?'active':'';
+    return `<button class="react-btn ${active}" onclick="toggleReact(${matchId},'${e}',this)">${e}<span class="react-count">${n||''}</span></button>`;
+  }).join('');
+  return `<div class="react-row">${btns}</div>`;
+}
+function toggleReact(matchId,emoji,btn){
+  if(!S.user){toast('Chọn tên trước!','err');return;}
+  let all={};
+  try{all=JSON.parse(localStorage.getItem('wc26_react_'+matchId)||'{}');}catch{}
+  if(all[S.user]===emoji) delete all[S.user];
+  else all[S.user]=emoji;
+  try{localStorage.setItem('wc26_react_'+matchId,JSON.stringify(all));}catch{}
+  const card=btn.closest('.mc');
+  if(card){
+    const row=card.querySelector('.react-row');
+    if(row){const tmp=document.createElement('div');tmp.innerHTML=reactionHTML(matchId);row.replaceWith(tmp.firstElementChild);}
+  }
+}
+
+function doPending(id,pred,btn){
+  if(!S.user){toast('Chọn tên trước!','err');return}
+  const m=S.matches.find(x=>x.id===id);
+  if(!m||isLocked(m)){toast('Trận đã khoá!','err');return}
+  
+  const myP = S.preds[S.user]?.[id];
+  if (pred === myP) {
+    delete S.pendingPreds[id];
+  } else {
+    S.pendingPreds[id]=pred;
+  }
+  
+  const cards=document.querySelectorAll('.mc-'+id);
+  cards.forEach(card => card.outerHTML = cardHTML(m));
+}
+
+function confirmPred(id){
+  const pred = S.pendingPreds[id];
+  if(!pred) return;
+  const u = S.user;
+  const countKey = u + '_' + id;
+  const count = S.userCounts?.[countKey] || 0;
+  if(count >= 2) {
+    if(!confirm('Bạn đã hết 2 lượt miễn phí cho trận này. Việc đổi dự đoán sẽ cộng thêm 2.000đ tiền phạt. Bạn có đồng ý không?')) return;
+  }
+  
+  delete S.pendingPreds[id];
+  if(S.userCounts) {
+    S.userCounts[countKey] = count + 1;
+  }
+  const m=S.matches.find(x=>x.id===id);
+  if(m){
+    const cards=document.querySelectorAll('.mc-'+id);
+    cards.forEach(card => card.outerHTML = cardHTML(m));
+  }
+  savePred(id,pred);
+}
+
+function getGlobalRanks() {
+  if(S.globalRanks) return S.globalRanks;
+  const oldW = S.lbWeek; S.lbWeek = 'all';
+  const {scores,correct}=calcScores();
+  S.lbWeek = oldW;
+  const ranked=USERS.map(u=>({u,score:scores[u]||0,correct:correct[u]||0})).sort((a,b)=>b.score-a.score||a.correct-b.correct);
+  const ranks={};
+  ranked.forEach((it,i)=>ranks[it.u]=i+1);
+  S.globalRanks = ranks;
+  return ranks;
+}
+
+function calcScores(){
+  let done=S.matches.filter(m=>m.result);
+  let totalMatches = S.matches.length;
+  
+  if (S.lbWeek !== 'all') {
+    const startDate = new Date(2026, 5, 12);
+    const filterByWeek = m => {
+      const d = parseDate(m.date);
+      if(!d) return false;
+      const diffDays = Math.floor((d - startDate) / (1000 * 60 * 60 * 24));
+      const w = Math.floor(diffDays / 7) + 1;
+      return w == S.lbWeek;
+    };
+    done = done.filter(filterByWeek);
+    totalMatches = S.matches.filter(filterByWeek).length;
+  }
+
+  const scores={},correct={},total={};
+  USERS.forEach(u=>{
+    // Luôn tính phí phạt đổi dự đoán vào mọi tuần
+    scores[u]=(S.extraFees[u]||0);
+    correct[u]=0;
+    total[u]=0;
+  });
+  done.forEach(m=>{
+    USERS.forEach(u=>{
+      const p=S.preds[u]?.[m.id];
+      if(p) total[u]++;
+      if(p && p===getPredResult(m)){
+        // Đoán đúng = không phạt
+        correct[u]++;
+      } else {
+        // Đoán sai HOẶC không đoán = phạt theo vòng đấu
+        scores[u]+=(PTS[m.round]||0);
+      }
+    })
+  });
+  let drawMaster=null, atm=null, hipster=null, prophet=null;
+  if(done.length>0) {
+    let bestAcc=-1, bestCorrect=-1;
+    USERS.forEach(u=>{
+      const predicted=done.filter(m=>S.preds[u]?.[m.id]);
+      const wCorrect=predicted.filter(m=>S.preds[u]?.[m.id]===getPredResult(m)).length;
+      if(predicted.length>0) {
+        const acc=wCorrect/predicted.length;
+        if(acc>bestAcc||(acc===bestAcc&&wCorrect>bestCorrect)){
+          bestAcc=acc; bestCorrect=wCorrect; prophet=u;
+        }
+      }
+    });
+
+    let maxDraws=-1;
+    USERS.forEach(u=>{
+       let draws=done.filter(m=>S.preds[u]?.[m.id]==='Hòa').length;
+       if(draws>maxDraws && draws>0) {maxDraws=draws; drawMaster=u;}
+    });
+    let maxFee=-1;
+    USERS.forEach(u=>{
+       if(scores[u]>maxFee && scores[u]>0) {maxFee=scores[u]; atm=u;}
+    });
+    const hCounts={};
+    USERS.forEach(u=>hCounts[u]=0);
+    done.forEach(m=>{
+       const ps = USERS.map(u=>S.preds[u]?.[m.id]).filter(x=>x);
+       if(ps.length>=3) {
+           USERS.forEach(u=>{
+               const myP = S.preds[u]?.[m.id];
+               if(myP && ps.filter(p=>p!==myP).length === ps.length-1) hCounts[u]++;
+           });
+       }
+    });
+    let maxH=-1;
+    USERS.forEach(u=>{if(hCounts[u]>maxH && hCounts[u]>0) {maxH=hCounts[u]; hipster=u;}});
+  }
+
+  return{scores,correct,total,done,totalMatches, badges: {prophet, drawMaster, atm, hipster}}
+}
+
+// === BXH ĐỘI TUYỂN ===
+// Dùng ROUND_ORDER và ROUND_LABEL đã có sẵn (chữ HOA là key thực tế trong m.round)
+function buildTeamStandings(filterRound){
+  const doneMs=S.matches.filter(m=>m.result&&m.score1!==null&&m.score2!==null);
+  const availRounds=ROUND_ORDER.filter(r=>doneMs.some(m=>m.round===r));
+  if(!availRounds.length) return '';
+
+  // Xác định vòng đang hiển thị
+  const activeRound=(filterRound&&filterRound!=='all'&&availRounds.includes(filterRound))
+    ? filterRound : availRounds[0];
+
+  // Tính stats cho vòng đang active
+  const stats={};
+  const ensureTeam=(t)=>{if(!stats[t])stats[t]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0};};
+  doneMs.filter(m=>m.round===activeRound).forEach(m=>{
+    ensureTeam(m.team1); ensureTeam(m.team2);
+    stats[m.team1].p++; stats[m.team2].p++;
+    stats[m.team1].gf+=m.score1; stats[m.team1].ga+=m.score2;
+    stats[m.team2].gf+=m.score2; stats[m.team2].ga+=m.score1;
+    if(m.result==='Hòa'){
+      stats[m.team1].d++; stats[m.team1].pts+=1;
+      stats[m.team2].d++; stats[m.team2].pts+=1;
+    } else if(m.result===m.team1){
+      stats[m.team1].w++; stats[m.team1].pts+=3;
+      stats[m.team2].l++;
+    } else {
+      stats[m.team2].w++; stats[m.team2].pts+=3;
+      stats[m.team1].l++;
+    }
+  });
+
+  const sorted=Object.entries(stats)
+    .map(([team,s])=>({team,...s,gd:s.gf-s.ga}))
+    .sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf)
+    .slice(0,10);
+
+  if(!sorted.length) return '';
+
+  const tabsHtml=availRounds.map(r=>
+    `<button class="ts-tab ${activeRound===r?'on':''}" onclick="renderMatchesWithStanding('${r}')">${ROUND_LABEL[r]||r}</button>`
+  ).join('');
+
+  const rows=sorted.map((t,i)=>{
+    const pos=i+1;
+    const posClass=pos<=4?'ts-pos-top':pos<=7?'ts-pos-mid':'';
+    const gd=(t.gd>=0?'+':'')+t.gd;
+    return `<tr>
+      <td class="${posClass}">${pos}</td>
+      <td><div class="ts-team"><span class="ts-flag">${flag(t.team)}</span>${t.team.length>12?t.team.slice(0,12)+'…':t.team}</div></td>
+      <td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
+      <td>${t.gf}:${t.ga}</td><td style="color:${t.gd>=0?'#10b981':'#ef4444'}">${gd}</td>
+      <td class="ts-pts">${t.pts}</td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="ts-wrap">
+    <div class="ts-hdr">
+      <div class="ts-title">🏅 BXH Đội Tuyển <span style="font-size:11px;color:var(--t3);font-weight:400">Top 10</span></div>
+      <div class="ts-tabs">${tabsHtml}</div>
+    </div>
+    <table class="ts-table">
+      <thead><tr>
+        <th>#</th><th style="text-align:left">Đội</th>
+        <th title="Trận">Tr</th><th title="Thắng" style="color:#10b981">T</th>
+        <th title="Hòa" style="color:var(--gold)">H</th><th title="Thua" style="color:#ef4444">B</th>
+        <th title="Bàn thắng">BT</th><th title="Hiệu số">HS</th>
+        <th title="Điểm" style="color:var(--gold)">Đ</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+function renderMatchesWithStanding(round){
+  S._standingRound=round;
+  renderMatches();
+  requestAnimationFrame(()=>document.querySelector('.ts-wrap')?.scrollIntoView({behavior:'smooth',block:'nearest'}));
+}
+
+
+
+function calcStreaks(){
+  const streaks={};
+  USERS.forEach(u=>streaks[u]=0);
+  // Lấy các trận đã có kết quả, sắp xếp theo thời gian
+  const done=S.matches.filter(m=>m.result).sort((a,b)=>getMatchDate(a)-getMatchDate(b));
+  USERS.forEach(u=>{
+    let streak=0;
+    let lastOutcome=null; // 'win' hoặc 'lose'
+    for(let i=done.length-1;i>=0;i--){
+      const m=done[i];
+      const p=S.preds[u]?.[m.id];
+      const won=p&&p===getPredResult(m);
+      const outcome=won?'win':'lose';
+      if(lastOutcome===null){
+        lastOutcome=outcome;
+        streak=won?1:-1;
+      } else if(outcome===lastOutcome){
+        streak=won?streak+1:streak-1;
+      } else break;
+    }
+    streaks[u]=streak;
+  });
+  return streaks;
+}
+
+// Vẽ biểu đồ phạt tiền tích lũy theo ngày
+const CHART_COLORS=['#f59e0b','#ef4444','#3b82f6','#10b981','#8b5cf6','#ec4899','#06b6d4','#f97316'];
+function renderPenaltyChart(){
+  const wrap=document.getElementById('penalty-chart-wrap');
+  if(!wrap)return;
+  const done=S.matches.filter(m=>m.result).sort((a,b)=>getMatchDate(a)-getMatchDate(b));
+  if(!done.length){wrap.innerHTML='<div style="text-align:center;color:var(--t3);padding:30px;font-size:13px">Chưa có trận nào kết thúc</div>';return;}
+
+  // Tính cứ mỗi trận, penalty tích lũy của từng user
+  const dataPoints={}; // user -> [các giá trị tích lũy]
+  const labels=[]; // nhãn ngày
+  USERS.forEach(u=>{dataPoints[u]=[0];});
+  done.forEach((m,idx)=>{
+    labels.push(m.date?(m.date.slice(0,5)):('M'+m.id));
+    USERS.forEach(u=>{
+      const prev=dataPoints[u][idx];
+      const p=S.preds[u]?.[m.id];
+      const won=p&&p===getPredResult(m);
+      dataPoints[u].push(prev+(won?0:(PTS[m.round]||0)));
+    });
+  });
+
+  const canvas=document.createElement('canvas');
+  canvas.id='penalty-canvas';
+  canvas.style.width='100%';
+  canvas.style.height='200px';
+
+  const legendHtml=USERS.map((u,i)=>
+    `<div class="chart-leg-item"><div class="chart-leg-dot" style="background:${CHART_COLORS[i%CHART_COLORS.length]}"></div>${u.replace('Mr ','')}</div>`
+  ).join('');
+
+  wrap.innerHTML=`
+    <div class="chart-title">📈 Tiền phạt tích lũy theo trận</div>
+    <div class="chart-legend">${legendHtml}</div>
+    <canvas id="penalty-canvas" style="width:100%;height:200px"></canvas>
+  `;
+
+  requestAnimationFrame(()=>{
+    const cvs=document.getElementById('penalty-canvas');
+    if(!cvs)return;
+    const dpr=window.devicePixelRatio||1;
+    const W=cvs.offsetWidth||cvs.parentElement.offsetWidth||600;
+    const H=200;
+    cvs.width=W*dpr; cvs.height=H*dpr;
+    const ctx=cvs.getContext('2d');
+    ctx.scale(dpr,dpr);
+
+    const pad={t:10,r:10,b:30,l:60};
+    const cW=W-pad.l-pad.r, cH=H-pad.t-pad.b;
+
+    // Tìm max value
+    let maxVal=0;
+    USERS.forEach(u=>{const last=dataPoints[u][dataPoints[u].length-1];if(last>maxVal)maxVal=last;});
+    if(!maxVal)maxVal=1;
+
+    // Background grid
+    ctx.strokeStyle='rgba(255,255,255,0.05)';
+    ctx.lineWidth=1;
+    for(let g=0;g<=4;g++){
+      const y=pad.t+cH-(cH*g/4);
+      ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+cW,y);ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,0.3)';
+      ctx.font=`10px sans-serif`;
+      ctx.textAlign='right';
+      ctx.fillText(fmtChen(maxVal*g/4),pad.l-4,y+4);
+    }
+
+    const nPoints=done.length+1;
+    USERS.forEach((u,ui)=>{
+      const color=CHART_COLORS[ui%CHART_COLORS.length];
+      const pts=dataPoints[u];
+      ctx.beginPath();
+      ctx.strokeStyle=color;
+      ctx.lineWidth=2;
+      ctx.lineJoin='round';
+      pts.forEach((v,i)=>{
+        const x=pad.l+(i/(nPoints-1))*cW;
+        const y=pad.t+cH-(v/maxVal)*cH;
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      });
+      ctx.stroke();
+      // Dot cuối
+      const lx=pad.l+cW, ly=pad.t+cH-(pts[pts.length-1]/maxVal)*cH;
+      ctx.beginPath();ctx.arc(lx,ly,4,0,Math.PI*2);
+      ctx.fillStyle=color;ctx.fill();
+    });
+
+    // Nhãn x-axis (chỉ hiện một số)
+    const step=Math.ceil(done.length/6);
+    ctx.fillStyle='rgba(255,255,255,0.4)';
+    ctx.font='9px sans-serif';
+    ctx.textAlign='center';
+    labels.forEach((l,i)=>{
+      if(i%step===0||i===labels.length-1){
+        const x=pad.l+((i+1)/(nPoints-1))*cW;
+        ctx.fillText(l,x,H-6);
+      }
+    });
+  });
+}
+
+
+function openH2H() {
+  const p1 = document.getElementById('h2h-p1');
+  const p2 = document.getElementById('h2h-p2');
+  p1.innerHTML = USERS.map(u=>`<option value="${u}">${u}</option>`).join('');
+  p2.innerHTML = USERS.map(u=>`<option value="${u}">${u}</option>`).join('');
+  if(USERS.length > 1) p2.selectedIndex = 1;
+  document.getElementById('h2h-modal').classList.add('open');
+  renderH2H();
+}
+
+
+function renderBoard(){
+  const boardView = document.getElementById('view-board');
+  if(!boardView) return;
+  const {scores,correct,total,done,totalMatches,badges}=calcScores();
+  
+  const lbF = document.getElementById('lb-filters');
+  if(lbF) {
+    lbF.innerHTML = ['all', 1, 2, 3, 4, 5, 6].map(w => {
+      const lbl = w === 'all' ? 'Tất cả' : 'Tuần ' + w;
+      const act = S.lbWeek == w ? 'on' : '';
+      return `<button class="ftab ${act}" onclick="S.lbWeek='${w}';renderBoard()">${lbl}</button>`;
+    }).join('');
+  }
+
+  const elD=document.getElementById('s-done'),elL=document.getElementById('s-left'),elM=document.getElementById('s-max');
+  if(elD) elD.textContent=done.length;
+  if(elL) elL.textContent=totalMatches-done.length;
+  if(elM) elM.textContent=fmtChen(Object.values(scores).reduce((a,b)=>a+b, 0));
+  const ranked=USERS.map(u=>({u,score:scores[u]||0,correct:correct[u]||0,total:total[u]||0})).sort((a,b)=>b.score-a.score||a.correct-b.correct);
+
+  // Streaks
+  const streaks=calcStreaks();
+
+
+
+  // === Mũi tên hạng ===
+  // Tính rank hiện tại
+  const curRanks={};
+  ranked.forEach((it,i)=>curRanks[it.u]=i+1);
+
+  // Lần đầu tiên: set baseline, không hiện mũi tên
+  if(!S._prevRanks) S._prevRanks={...curRanks};
+
+  // Chỉ cập nhật prev khi rank thực sự thay đổi (giữ mũi tên persist)
+  const rankChanged=Object.keys(curRanks).some(u=>curRanks[u]!==S._prevRanks[u]);
+  const prevRanks=rankChanged ? {...S._prevRanks} : S._prevRanks;
+  if(rankChanged) S._prevRanks={...curRanks};
+
+  const mx=ranked[0]?.score||1;
+  const icons=['🥇','🥈','🥉'];
+  let html=ranked.map((it,i)=>{
+    const rk=i+1,ri=rk<=3?`r${rk}`:'rn',ti=rk<=3?`t${rk}`:'';
+    const bw=mx>0?Math.round(it.score/mx*100):0;
+    const acc=it.total>0?Math.round(it.correct/it.total*100):0;
+
+    // Tính mũi tên lên/xuống hạng
+    let rankArrow='';
+    const prev=prevRanks[it.u];
+    if(prev!==undefined){
+      const diff=prev-rk;
+      if(diff>0) rankArrow=`<span style="color:#10b981;font-size:11px;font-weight:700">▲${diff}</span>`;
+      else if(diff<0) rankArrow=`<span style="color:#ef4444;font-size:11px;font-weight:700">▼${Math.abs(diff)}</span>`;
+      else rankArrow=`<span style="color:var(--t3);font-size:11px">–</span>`;
+    } else {
+      // Chưa có dữ liệu trước → hiện dấu nẻ
+      rankArrow=`<span style="color:var(--t3);font-size:11px">–</span>`;
+    }
+
+    // Streak badge
+    const st=streaks[it.u]||0;
+    let streakBadge='';
+    if(st>=2) streakBadge=`<span class="streak-badge streak-hot">🔥${st}</span>`;
+    else if(st<=-2) streakBadge=`<span class="streak-badge streak-cold">❄️${Math.abs(st)}</span>`;
+
+
+    
+    
+    
+    
+    // Prophet badge
+    const prophetBadge=(it.u===badges.prophet)?`<span class="badge prophet-badge" title="Tiên tri (Đoán chuẩn nhất)">🔮</span>`:'';
+    const isDrawMaster = (it.u === badges.drawMaster) ? `<span class="badge draw-badge" title="Thánh bắt hòa">🤝</span>` : '';
+    const isAtm = (it.u === badges.atm) ? `<span class="badge atm-badge" title="Cây ATM (Đóng quỹ nhiều nhất)">💸</span>` : '';
+    const isHipster = (it.u === badges.hipster) ? `<span class="badge hipster-badge" title="Chuyên gia ngược lối">🤡</span>` : '';
+    const allBadges = `${prophetBadge}${isDrawMaster}${isAtm}${isHipster}`;
+    
+    return `<div class="lb-item ${ti}">
+      <div class="rank ${ri}">${rk<=3?icons[rk-1]:rk}</div>
+      <div class="lb-info">
+        
+    <div class="lb-name">${it.u} <span style="margin-left:4px">${rankArrow}</span>${streakBadge}${allBadges} ${(it.u === S.user) ? `<span style="cursor:pointer;font-size:10px;margin-left:5px;opacity:0.6" onclick="promptStatus()" title="Sửa câu cà khịa">✏️</span>` : ''}${(S.statuses && S.statuses[it.u]) ? `<div style="font-size:11px;color:var(--t3);font-style:italic;margin-top:2px;">"${S.statuses[it.u]}"</div>` : ''}</div>
+
+        <div class="lb-bar-bg"><div class="lb-bar" data-w="${bw}" style="background:linear-gradient(90deg,var(--red),#ff7676)"></div></div>
+        <div class="lb-detail">${it.correct}/${it.total} đúng · Chính xác: ${acc}%</div>
+      </div>
+      <div class="lb-pts"><div class="lb-score" style="font-size:16px;color:var(--red)">-${fmtChen(it.score)}</div><div class="lb-ptsLabel">${it.correct}/${it.total} đúng</div></div>
+    </div>`
+  }).join('');
+  const lst=document.getElementById('lb-list');
+  if(lst){
+    lst.innerHTML=html;
+    requestAnimationFrame(()=>{
+      document.querySelectorAll('.lb-bar').forEach(b=>{b.style.width=b.getAttribute('data-w')+'%'})
+    })
+  }
+  // Vẽ biểu đồ
+  renderPenaltyChart();
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER SCHEDULE
+// ═══════════════════════════════════════════════
+function renderSchedule(){
+  const con=document.getElementById('sch-con');
+  const grouped={};S.matches.forEach(m=>{if(!grouped[m.round])grouped[m.round]=[];grouped[m.round].push(m)});
+  let html='';
+  ROUND_ORDER.forEach(r=>{
+    if(!grouped[r])return;
+    html+=`<div class="rg-hdr"><span class="rg-title">${rl(r)}</span><div class="rg-line"></div><span class="rg-pts">+${fmtChen(PTS[r]||0)}</span></div>`;
+    html+=`<div class="sch-wrap"><table class="sch-tbl"><thead><tr>
+      <th>#</th><th>Ngày</th><th>Đội 1</th><th>TĐ</th><th>Đội 2</th><th>KQ</th>
+      ${USERS.map(u=>`<th title="${u}">${u.split(' ').pop()}</th>`).join('')}
+    </tr></thead><tbody>`;
+    grouped[r].forEach(m=>{
+      const done=!!m.result;
+      const sc=done&&m.score1!==null?`${m.score1}-${m.score2}`:'—';
+      const res=m.result?(m.result==='Hòa'?'🤝':''+flag(m.result)+' '+m.result):'—';
+      const ups=USERS.map(u=>{
+        const p=S.preds[u]?.[m.id];
+        if(!p)return `<td class="sch-pred" style="color:var(--t4)">—</td>`;
+        const f=p==='Hòa'?'🤝':flag(p);
+        if(!done)return `<td class="sch-pred">${f}</td>`;
+        const ok=p===getPredResult(m);
+        return `<td class="sch-pred" style="color:${ok?'var(--green)':'rgba(239,68,68,.6)'}">${f}${ok?' ✓':' ✗'}</td>`
+      }).join('');
+      html+=`<tr>
+        <td style="color:var(--t3);font-size:11px">${m.id}</td>
+        <td style="white-space:nowrap;font-size:11px">${m.date}<br>${m.time}</td>
+        <td><div class="tc"><span class="tf">${flag(m.team1)}</span><span>${m.team1}</span></div></td>
+        <td style="text-align:center;font-weight:700;color:${done?'var(--t1)':'var(--t3)'}">${sc}</td>
+        <td><div class="tc"><span class="tf">${flag(m.team2)}</span><span>${m.team2}</span></div></td>
+        <td style="font-weight:600;color:${done?'var(--gold)':'var(--t3)'}">${res}</td>
+        ${ups}
+      </tr>`
+    });
+    html+=`</tbody></table></div>`
+  });
+  con.innerHTML=html
+}
+
+// ═══════════════════════════════════════════════
+//  SETTINGS
+// ═══════════════════════════════════════════════
+async function saveUrl(){
+  const url=document.getElementById('surl').value.trim();
+  if(!url){toast('Nhập URL Apps Script!','err');return}
+  S.scriptUrl=url;localStorage.setItem('wc26_script',url);
+  toast('Đã lưu URL, đang kiểm tra...','inf');
+  await testConn()
+}
+async function testConn(){
+  const url=S.scriptUrl||document.getElementById('surl').value.trim();
+  if(!url){document.getElementById('conn-status').textContent='⚠️ Chưa có URL';return}
+  setSyncUI('busy','Đang kiểm tra...');
+  document.getElementById('conn-status').textContent='⏳ Đang kiểm tra...';
+  try{
+    const r=await fetch(url+'?action=getData',{signal:AbortSignal.timeout(15000)});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(d.matches&&d.matches.length>0){
+      setSyncUI('ok','Đã kết nối');
+      document.getElementById('conn-status').innerHTML=`✅ Kết nối thành công! Đọc được ${d.matches.length} trận.`;
+      toast('Kết nối Google Sheets thành công!','ok');
+      S.scriptUrl=url;localStorage.setItem('wc26_script',url);
+      S.matches=d.matches;
+      if(d.predictions)USERS.forEach(u=>{if(d.predictions[u])S.preds[u]={...d.predictions[u],...S.preds[u]}});
+      renderMatches();dimsBanner()
+    }else throw new Error('Dữ liệu không hợp lệ')
+  }catch(e){
+    setSyncUI('err','Lỗi kết nối');
+    document.getElementById('conn-status').innerHTML=`❌ Lỗi: ${e.message}`;
+    toast('Kết nối thất bại','err')
+  }
+}
+function clearUrl(){
+  S.scriptUrl='';localStorage.removeItem('wc26_script');
+  document.getElementById('surl').value='';
+  document.getElementById('conn-status').textContent='URL đã xóa.';
+  setSyncUI('','Offline')
+}
+
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+async function init(){
+  // Load saved settings
+  const su=localStorage.getItem('wc26_user');
+  const sc=localStorage.getItem('wc26_script');
+  const nb=localStorage.getItem('wc26_nb');
+  
+  if(su){S.user=su;document.getElementById('usel').value=su;const el=document.getElementById('pred-sub');if(el)el.textContent=`Dự đoán với tư cách: ${su}`}
+  
+  if(AUTO_SCRIPT_URL) {
+    S.scriptUrl = AUTO_SCRIPT_URL;
+    document.getElementById('setup-manual-box').innerHTML = `
+      <div class="set-title">🔗 Trạng Thái Hệ Thống</div>
+      <p class="set-desc" style="color:var(--green)">✅ Hệ thống đã được lập trình sẵn đường dẫn tự động. Bạn bè của bạn không cần thiết lập gì thêm!</p>
+    `;
+    const b=document.getElementById('setup-banner');if(b)b.classList.add('hidden');
+  } else {
+    if(sc){S.scriptUrl=sc;const el=document.getElementById('surl');if(el)el.value=sc}
+    if(!sc&&!nb){const b=document.getElementById('setup-banner');if(b)b.classList.remove('hidden')}
+  }
+
+  // Load embedded data first → instant render
+  initEmbedded();loadLocal();
+  initFilters();
+  renderMatches();
+  initCountdown(); // Bắt đầu countdown
+
+  // Sync in background
+  syncAll();
+}
+
+window.addEventListener('DOMContentLoaded',init);
+// Auto-refresh thông minh: 1 phút khi có trận đang diễn ra, 3 phút bình thường
+function smartAutoRefresh() {
+  const now = new Date();
+  const hasLive = S.matches.some(m => {
+    if (m.score1 !== null && m.score2 !== null && m.result) return false; // đã xong
+    if (!m.date || !m.time) return false;
+    const parts = m.date.split('/');
+    const tParts = m.time.split(':');
+    if (parts.length < 3 || tParts.length < 2) return false;
+    const matchTime = new Date(parts[2], parts[1]-1, parts[0], tParts[0], tParts[1]);
+    const diff = (now - matchTime) / 60000; // phút kể từ giờ đá
+    return diff >= 0 && diff <= 115; // đang trong khoảng 0-115 phút kể từ giờ đá
+  });
+  syncAll();
+  clearTimeout(window._refreshTimer);
+  window._refreshTimer = setTimeout(smartAutoRefresh, hasLive ? 60000 : 3*60000);
+}
+window._refreshTimer = setTimeout(smartAutoRefresh, 60000);
+
+// === SVG BRACKET RESIZE FIX ===
+// Redraw bracket connection lines when window resizes
+let _bracketResizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(_bracketResizeTimer);
+  _bracketResizeTimer = setTimeout(() => {
+    if (S.view === 'bracket') {
+      const wrap = document.querySelector('.bracket-wrap');
+      if (wrap) drawBracketLines(wrap);
+    }
+  }, 200); // debounce 200ms
+});
+
+
+
+async function promptStatus() {
+  const u = S.user;
+  if (!u) return toast('Bạn cần chọn tên trên thanh công cụ trước!', 'err');
+  if (!S.scriptUrl) return toast('Bạn chưa kết nối Apps Script!', 'err');
+  
+  const currentStatus = (S.statuses && S.statuses[u]) ? S.statuses[u] : '';
+  const newStatus = prompt('Nhập câu cà khịa / trạng thái của bạn (tối đa 40 ký tự):', currentStatus);
+  
+  if (newStatus === null) return; // Cancelled
+  if (newStatus.length > 40) return toast('Status quá dài! Tối đa 40 ký tự.', 'err');
+  
+  toast('Đang cập nhật...', 'inf');
+  try {
+    const r = await fetch(`${S.scriptUrl}?action=setStatus&user=${encodeURIComponent(u)}&status=${encodeURIComponent(newStatus)}`, {signal: AbortSignal.timeout(10000)});
+    const d = await r.json();
+    if (d.success) {
+       toast('Đã cập nhật Status!', 'ok');
+       if (!S.statuses) S.statuses = {};
+       S.statuses[u] = newStatus;
+       if (S.view === 'board') renderBoard();
+    } else {
+       toast('Lỗi cập nhật', 'err');
+    }
+  } catch (e) {
+    console.error(e);
+    toast('Lỗi! Bạn nhớ tạo New Deployment trong Apps Script nhé!', 'err');
+  }
+}
+
+
+// === CẢNH BÁO CHƯA ĐOÁN ===
+function renderWarnBox() {
+  const warnBox = document.getElementById('warn-box');
+  const warnUrgent = document.getElementById('warn-urgent');
+  const warnTotal = document.getElementById('warn-total');
+  const warnUrgentText = document.getElementById('warn-urgent-text');
+  const warnTotalText = document.getElementById('warn-total-text');
+  if (!warnBox || !S.user) { if(warnBox) warnBox.style.display='none'; return; }
+
+  const u = S.user;
+  const now = Date.now();
+  const h24 = 24 * 60 * 60 * 1000;
+
+  // Các trận chưa có kết quả, chưa bị khóa
+  const openMatches = S.matches.filter(m => !m.result && !isLocked(m) && m.date && m.time);
+  // Trận chưa đoán (tất cả)
+  const unpredicted = openMatches.filter(m => !S.preds[u]?.[m.id]);
+  // Trận khẩn: sắp khóa trong 24h mà chưa đoán
+  const urgentMatches = unpredicted.filter(m => {
+    const t = getMatchDate(m);
+    return t - now <= h24 && t - now > 0;
+  });
+
+  let show = false;
+
+  if (urgentMatches.length > 0) {
+    const penalty = urgentMatches.reduce((s, m) => s + (PTS[m.round] || 0), 0);
+    const minLeft = Math.min(...urgentMatches.map(m => getMatchDate(m) - now));
+    const hLeft = Math.floor(minLeft / 3600000);
+    const mLeft = Math.floor((minLeft % 3600000) / 60000);
+    warnUrgentText.innerHTML = `⏰ ${urgentMatches.length} trận sắp khóa trong ${hLeft}h${mLeft}m — chưa đoán!`
+      + ` Nguy cơ bị phạt thêm <b>${fmtChen(penalty)}</b>`;
+    warnUrgent.style.display = 'block';
+    show = true;
+  } else {
+    warnUrgent.style.display = 'none';
+  }
+
+  if (unpredicted.length > 0) {
+    const penalty = unpredicted.reduce((s, m) => s + (PTS[m.round] || 0), 0);
+    warnTotalText.innerHTML = `Còn <b>${unpredicted.length} trận</b> chưa dự đoán — nếu bỏ hết sẽ mất thêm <b>${fmtChen(penalty)}</b>`;
+    warnTotal.style.display = 'block';
+    show = true;
+  } else {
+    warnTotal.style.display = 'none';
+  }
+
+  warnBox.style.display = show ? 'block' : 'none';
+}
+
+// === H2H: INIT SELECTORS ===
+function initH2H() {
+  const sel1 = document.getElementById('h2h-u1');
+  const sel2 = document.getElementById('h2h-u2');
+  if (!sel1 || !sel2) return;
+  const prev1 = sel1.value, prev2 = sel2.value;
+  sel1.innerHTML = USERS.map(u => `<option value="${u}" ${u===prev1?'selected':''}>${u}</option>`).join('');
+  sel2.innerHTML = USERS.map(u => `<option value="${u}" ${u===prev2?'selected':''}>${u}</option>`).join('');
+  // Default: user vs random other (or 0 vs 1)
+  if (!prev1) sel1.value = S.user || USERS[0];
+  if (!prev2) {
+    const others = USERS.filter(u => u !== sel1.value);
+    sel2.value = others[0] || USERS[1];
+  }
+}
+
+function h2hRandom() {
+  const sel1 = document.getElementById('h2h-u1');
+  const sel2 = document.getElementById('h2h-u2');
+  if (!sel1 || !sel2) return;
+  const shuffled = [...USERS].sort(() => Math.random() - 0.5);
+  sel1.value = shuffled[0];
+  sel2.value = shuffled[1] !== shuffled[0] ? shuffled[1] : shuffled[2] || shuffled[0];
+  renderH2H();
+}
+
+// === H2H: MAIN RENDER ===
+function renderH2H() {
+  initH2H();
+  try {
+    const con = document.getElementById('h2h-con');
+    if (!con) return;
+    if (!S.matches || S.matches.length === 0) {
+      con.innerHTML = '<div class="empty">Chưa có dữ liệu.</div>';
+      return;
+    }
+
+    const sel1 = document.getElementById('h2h-u1');
+    const sel2 = document.getElementById('h2h-u2');
+    const u1 = sel1?.value || USERS[0];
+    const u2 = sel2?.value || USERS[1];
+
+    if (u1 === u2) {
+      con.innerHTML = '<div class="empty">⚠️ Chọn 2 người khác nhau để so sánh!</div>';
+      return;
+    }
+
+    const {scores, correct, total, done} = calcScores();
+
+    // === PHẦN 1: Thống kê tổng ===
+    let p1Wins = 0, p2Wins = 0, bothWrong = 0, bothRight = 0, clashCount = 0;
+    let p1PenaltyInClash = 0, p2PenaltyInClash = 0;
+
+    const clashMatches = []; // trận 2 người đoán ngược nhau
+    done.forEach(m => {
+      const pred1 = S.preds[u1]?.[m.id];
+      const pred2 = S.preds[u2]?.[m.id];
+      if (!pred1 || !pred2) return;
+      const is1Right = pred1 === getPredResult(m);
+      const is2Right = pred2 === getPredResult(m);
+      if (is1Right && is2Right) { bothRight++; return; }
+      if (!is1Right && !is2Right && pred1 === pred2) { bothWrong++; return; }
+      if (pred1 !== pred2) {
+        clashCount++;
+        if (is1Right && !is2Right) { p1Wins++; p2PenaltyInClash += PTS[m.round]||0; }
+        else if (is2Right && !is1Right) { p2Wins++; p1PenaltyInClash += PTS[m.round]||0; }
+        else { p1PenaltyInClash += PTS[m.round]||0; p2PenaltyInClash += PTS[m.round]||0; }
+        clashMatches.push({m, pred1, pred2, is1Right, is2Right});
+      }
+    });
+
+    const statusEmoji = p1Wins > p2Wins ? '🔥' : p2Wins > p1Wins ? '🔥' : '🤝';
+    const statusText = p1Wins > p2Wins ? `${u1} đang "làm gỏi" ${u2}!`
+      : p2Wins > p1Wins ? `${u2} đang "bón hành" cho ${u1}!`
+      : clashCount > 0 ? 'Hai bên bất phân thắng bại!' : 'Chưa có trận đối đầu nào!';
+
+    // === PHẦN 2: Ma trận toàn nhóm ===
+    const allUsers = USERS;
+    let matrixHtml = `<div style="overflow-x:auto;margin-top:24px">
+      <div style="font-weight:700;color:var(--t1);font-size:15px;margin-bottom:10px">🏟️ Ma Trận Đối Đầu Toàn Nhóm</div>
+      <div style="font-size:11px;color:var(--t3);margin-bottom:10px">Số trận mỗi người đoán đúng hơn người kia (trong các trận đoán khác nhau)</div>
+      <table style="border-collapse:collapse;width:100%;font-size:12px">
+        <tr><th style="padding:6px;color:var(--t3);text-align:left;min-width:70px">↓ vs →</th>`;
+    allUsers.forEach(u => {
+      matrixHtml += `<th style="padding:6px;text-align:center;color:var(--t3);min-width:50px">${u.split(' ').pop()}</th>`;
+    });
+    matrixHtml += '</tr>';
+
+    allUsers.forEach(ua => {
+      matrixHtml += `<tr><td style="padding:6px;font-weight:600;color:var(--t1);border-right:1px solid rgba(255,255,255,0.08)">${ua.split(' ').pop()}</td>`;
+      allUsers.forEach(ub => {
+        if (ua === ub) { matrixHtml += `<td style="padding:6px;text-align:center;background:rgba(255,255,255,0.04);color:var(--t3)">—</td>`; return; }
+        let wins = 0, total_clash = 0;
+        done.forEach(m => {
+          const pa = S.preds[ua]?.[m.id], pb = S.preds[ub]?.[m.id];
+          if (!pa || !pb || pa === pb) return;
+          total_clash++;
+          if (pa === getPredResult(m) && pb !== getPredResult(m)) wins++;
+        });
+        const ratio = total_clash > 0 ? wins / total_clash : 0;
+        const bg = wins > total_clash/2 ? 'rgba(16,185,129,0.15)' : wins < total_clash/2 ? 'rgba(239,68,68,0.1)' : 'rgba(255,255,255,0.03)';
+        const col = wins > total_clash/2 ? 'var(--green)' : wins < total_clash/2 ? 'var(--red)' : 'var(--t3)';
+        matrixHtml += `<td style="padding:6px;text-align:center;background:${bg};color:${col};font-weight:${total_clash>0?'700':'400'};border:1px solid rgba(255,255,255,0.04)">${total_clash > 0 ? wins+'/'+total_clash : '–'}</td>`;
+      });
+      matrixHtml += '</tr>';
+    });
+    matrixHtml += '</table></div>';
+
+    // === PHẦN 3: Danh sách trận chạm trán ===
+    let matchHtml = '';
+    clashMatches.forEach(({m, pred1, pred2, is1Right, is2Right}) => {
+      const icon1 = is1Right ? '✅' : '❌';
+      const icon2 = is2Right ? '✅' : '❌';
+      const bg = is1Right && !is2Right
+        ? 'background:linear-gradient(90deg,rgba(16,185,129,0.15) 0%,rgba(255,255,255,0.02) 100%)'
+        : is2Right && !is1Right
+        ? 'background:linear-gradient(90deg,rgba(255,255,255,0.02) 0%,rgba(16,185,129,0.15) 100%)'
+        : 'background:rgba(255,255,255,0.03)';
+      const pen = fmtChen(PTS[m.round]||0);
+      matchHtml += `<div style="${bg};padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="flex:1;text-align:left">
+          <div style="font-weight:700;font-size:15px">${icon1} ${pred1}</div>
+          ${!is1Right?`<div style="font-size:11px;color:var(--red)">-${pen}</div>`:'<div style="font-size:11px;color:var(--green)">✓ An toàn</div>'}
+        </div>
+        <div style="flex:1;text-align:center;padding:0 8px">
+          <div style="font-size:11px;color:var(--t3)">${m.date} ${m.time}</div>
+          <div style="font-weight:600;font-size:12px;margin:2px 0">${m.team1} ${m.score1??'?'} - ${m.score2??'?'} ${m.team2}</div>
+          <div style="font-size:11px;color:var(--gold)">KQ: ${m.result}</div>
+          <div style="font-size:10px;color:var(--t3)">${m.round}</div>
+        </div>
+        <div style="flex:1;text-align:right">
+          <div style="font-weight:700;font-size:15px">${pred2} ${icon2}</div>
+          ${!is2Right?`<div style="font-size:11px;color:var(--red)">-${pen}</div>`:'<div style="font-size:11px;color:var(--green)">✓ An toàn</div>'}
+        </div>
+      </div>`;
+    });
+    if (!matchHtml) matchHtml = '<div class="empty">Hai người này chưa có trận đoán ngược nhau nào!</div>';
+
+    con.innerHTML = `
+      <!-- Header so sánh -->
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--border);padding:20px;border-radius:12px;margin-bottom:16px">
+        <div style="text-align:center">
+          <div style="font-size:20px;font-weight:800;color:var(--t1)">${u1}</div>
+          <div style="font-size:13px;color:var(--red);font-weight:700;margin-top:6px">${fmtChen(scores[u1]||0)}</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px">${correct[u1]||0}/${total[u1]||0} đúng</div>
+          ${p1Wins>0?`<div style="font-size:11px;color:var(--green);margin-top:4px">Thắng trực tiếp: -${fmtChen(p2PenaltyInClash)} cho ${u2}</div>`:''}
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:30px;font-weight:900;color:var(--gold)">${p1Wins} — ${p2Wins}</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:4px">${clashCount} trận đối đầu</div>
+          <div style="font-size:12px;color:var(--green);font-weight:600;margin-top:6px">${statusEmoji} ${statusText}</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:20px;font-weight:800;color:var(--t1)">${u2}</div>
+          <div style="font-size:13px;color:var(--red);font-weight:700;margin-top:6px">${fmtChen(scores[u2]||0)}</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px">${correct[u2]||0}/${total[u2]||0} đúng</div>
+          ${p2Wins>0?`<div style="font-size:11px;color:var(--green);margin-top:4px">Thắng trực tiếp: -${fmtChen(p1PenaltyInClash)} cho ${u1}</div>`:''}
+        </div>
+      </div>
+
+      <!-- Thống kê nhanh -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
+        <div style="text-align:center;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px">
+          <div style="font-size:20px;font-weight:800;color:var(--green)">${bothRight}</div>
+          <div style="font-size:10px;color:var(--t3);margin-top:2px">Cùng đúng</div>
+        </div>
+        <div style="text-align:center;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px">
+          <div style="font-size:20px;font-weight:800;color:var(--red)">${bothWrong}</div>
+          <div style="font-size:10px;color:var(--t3);margin-top:2px">Cùng sai</div>
+        </div>
+        <div style="text-align:center;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px">
+          <div style="font-size:20px;font-weight:800;color:var(--gold)">${clashCount}</div>
+          <div style="font-size:10px;color:var(--t3);margin-top:2px">Đối đầu trực tiếp</div>
+        </div>
+        <div style="text-align:center;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px">
+          <div style="font-size:20px;font-weight:800;color:var(--t1)">${done.length}</div>
+          <div style="font-size:10px;color:var(--t3);margin-top:2px">Trận đã xong</div>
+        </div>
+      </div>
+
+      <!-- Trận đối đầu trực tiếp -->
+      <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:16px;margin-bottom:8px">
+        <div style="font-weight:700;font-size:15px;margin-bottom:12px;color:var(--t1)">🥊 Trận Đoán Ngược Nhau (${clashCount})</div>
+        ${matchHtml}
+      </div>
+
+      <!-- Ma trận toàn nhóm -->
+      ${matrixHtml}
+    `;
+  } catch(e) {
+    console.error(e);
+    document.getElementById('h2h-con').innerHTML = '<div class="empty" style="color:var(--red)">Lỗi: ' + e.message + '</div>';
+  }
+}
+
+
+function renderFunStats() {
+  try {
+      const con = document.getElementById('fun-stats-con');
+      if (!con) return;
+      const {done, scores, correct, total} = calcScores();
+      
+      if (done.length === 0) {
+        con.innerHTML = '<div class="empty">Chưa có dữ liệu thống kê.</div>';
+        return;
+      }
+      
+      let mostBloodMatch = null;
+      let maxBlood = -1;
+      let lonerMatch = null;
+      let lonerUser = null;
+      let worstBurnMatch = null;
+      let worstBurnUser = null;
+      let worstBurnAmount = -1;
+      
+      done.forEach(m => {
+        let matchBlood = 0;
+        let correctUsers = [];
+        
+        USERS.forEach(u => {
+           const p = S.preds[u] ? S.preds[u][m.id] : null;
+           if (!p) return;
+           
+           let fee = 0;
+           if (p === getPredResult(m)) {
+             correctUsers.push(u);
+           } else {
+             fee += (PTS[m.round] || 0);
+           }
+           if (S.extraFees && S.extraFees[m.id] && S.extraFees[m.id][u]) {
+             fee += Number(S.extraFees[m.id][u]);
+           }
+           matchBlood += fee;
+           if (fee > worstBurnAmount) {
+             worstBurnAmount = fee;
+             worstBurnUser = u;
+             worstBurnMatch = m;
+           }
+        });
+        
+        if (matchBlood > maxBlood) {
+          maxBlood = matchBlood;
+          mostBloodMatch = m;
+        }
+        if (correctUsers.length === 1) {
+          lonerMatch = m;
+          lonerUser = correctUsers[0];
+        }
+      });
+      
+      // Calculate new stats
+      let prophet = null, bestAcc = -1, bestCorrect = -1;
+      let drawMaster = null, maxDraws = -1;
+      let atm = null, maxFee = -1;
+      let hipster = null, maxH = -1;
+      
+      const hCounts = {};
+      USERS.forEach(u => hCounts[u] = 0);
+      
+      USERS.forEach(u => {
+        if (total[u] > 0) {
+            const acc = correct[u] / total[u];
+            if (acc > bestAcc || (acc === bestAcc && correct[u] > bestCorrect)) {
+                bestAcc = acc; bestCorrect = correct[u]; prophet = u;
+            }
+        }
+        
+        let draws = done.filter(m => S.preds[u]?.[m.id] === 'Hòa').length;
+        if (draws > maxDraws && draws > 0) { maxDraws = draws; drawMaster = u; }
+        
+        if (scores[u] > maxFee && scores[u] > 0) { maxFee = scores[u]; atm = u; }
+      });
+      
+      done.forEach(m => {
+         const ps = USERS.map(u => S.preds[u]?.[m.id]).filter(x => x);
+         if (ps.length >= 3) {
+             USERS.forEach(u => {
+                 const myP = S.preds[u]?.[m.id];
+                 if (myP && ps.filter(p => p !== myP).length === ps.length - 1) hCounts[u]++;
+             });
+         }
+      });
+      
+      USERS.forEach(u => { if (hCounts[u] > maxH && hCounts[u] > 0) { maxH = hCounts[u]; hipster = u; } });
+      
+      const cardStyle = "background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 16px; border-radius: 12px; display:flex; flex-direction:column; gap:8px";
+      
+      let htmlOut = '';
+      
+      // 1. Pha Đốt Đền
+      htmlOut += `<div style="${cardStyle}">
+        <div style="font-size:24px">💸</div>
+        <div style="font-weight:600;color:var(--t1)">Pha Đốt Đền Kỷ Lục</div>
+        <div style="font-size:12px;color:var(--t3)">Kỷ lục nộp quỹ nhiều nhất trong một trận đấu duy nhất thuộc về...</div>
+        ${worstBurnMatch ? `
+        <div style="padding-top: 8px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.05)">
+            <div style="color:var(--red);font-weight:bold;font-size:14px">${worstBurnUser} (${fmtChen(worstBurnAmount)} phạt)</div>
+            <div style="font-size:13px;color:var(--gold);font-weight:bold">${worstBurnMatch.team1} ${worstBurnMatch.score1} - ${worstBurnMatch.score2} ${worstBurnMatch.team2}</div>
+        </div>
+        ` : '<div style="font-size:12px;color:var(--t3)">Chưa có ai phá sản...</div>'}
+      </div>`;
+      
+      // 2. Trận Cầu Đẫm Máu
+      htmlOut += `<div style="${cardStyle}">
+        <div style="font-size:24px">🚑</div>
+        <div style="font-weight:600;color:var(--t1)">Trận Cầu Đẫm Máu</div>
+        <div style="font-size:12px;color:var(--t3)">Trận đấu khốc liệt nhất khiến cả hội phải cùng nhau nộp một lượng quỹ khổng lồ.</div>
+        ${mostBloodMatch ? `
+        <div style="padding-top: 8px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.05)">
+            <div style="color:var(--red);font-weight:bold;font-size:14px">${fmtChen(maxBlood)} tổng số phạt</div>
+            <div style="font-size:13px;color:var(--gold);font-weight:bold">${mostBloodMatch.team1} ${mostBloodMatch.score1} - ${mostBloodMatch.score2} ${mostBloodMatch.team2}</div>
+        </div>
+        ` : '<div style="font-size:12px;color:var(--t3)">Chưa có...</div>'}
+      </div>`;
+      
+      // 3. Chân Lý Thuộc Về Thiểu Số
+      htmlOut += `<div style="${cardStyle}">
+        <div style="font-size:24px">🧙‍♂️</div>
+        <div style="font-weight:600;color:var(--t1)">Chân Lý Thuộc Về Thiểu Số</div>
+        <div style="font-size:12px;color:var(--t3)">Trận đấu mà tất cả đều sai, chỉ duy nhất một người nhìn thấu được sự thật.</div>
+        ${lonerMatch ? `
+        <div style="padding-top: 8px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.05)">
+            <div style="color:var(--green);font-weight:bold;font-size:14px">${lonerUser} (1 mình cân tất)</div>
+            <div style="font-size:13px;color:var(--gold);font-weight:bold">${lonerMatch.team1} ${lonerMatch.score1} - ${lonerMatch.score2} ${lonerMatch.team2}</div>
+        </div>
+        ` : '<div style="font-size:12px;color:var(--t3)">Tất cả đều khôn ngoan...</div>'}
+      </div>`;
+      
+      // 4. Cỗ Máy Đốt Tiền (ATM)
+      htmlOut += `<div style="${cardStyle}">
+        <div style="font-size:24px">🏦</div>
+        <div style="font-weight:600;color:var(--t1)">Nhà Tài Trợ Vàng</div>
+        <div style="font-size:12px;color:var(--t3)">Thành viên "tâm huyết" nhất, đóng góp nhiều quỹ nhất cho anh em liên hoan.</div>
+        ${atm ? `
+        <div style="padding-top: 8px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.05)">
+            <div style="color:var(--red);font-weight:bold;font-size:14px">${atm} (${fmtChen(maxFee)} phạt)</div>
+        </div>
+        ` : '<div style="font-size:12px;color:var(--t3)">Chưa có...</div>'}
+      </div>`;
+
+      // 5. Thánh Tiên Tri
+      htmlOut += `<div style="${cardStyle}">
+        <div style="font-size:24px">👑</div>
+        <div style="font-weight:600;color:var(--t1)">Thánh Tiên Tri</div>
+        <div style="font-size:12px;color:var(--t3)">Người có tỷ lệ đoán đúng đỉnh cao nhất, nhìn thấu mọi bất ngờ của World Cup.</div>
+        ${prophet ? `
+        <div style="padding-top: 8px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.05)">
+            <div style="color:var(--green);font-weight:bold;font-size:14px">${prophet} (${Math.round(bestAcc*100)}% chính xác)</div>
+            <div style="font-size:12px;color:var(--gold)">Đoán đúng ${bestCorrect}/${total[prophet]} trận</div>
+        </div>
+        ` : '<div style="font-size:12px;color:var(--t3)">Chưa có...</div>'}
+      </div>`;
+      
+      // 6. Kẻ Ngược Lối
+      htmlOut += `<div style="${cardStyle}">
+        <div style="font-size:24px">🦄</div>
+        <div style="font-weight:600;color:var(--t1)">Kẻ Ngược Lối</div>
+        <div style="font-size:12px;color:var(--t3)">Người luôn có đam mê chọn ngược lại với tất cả đám đông còn lại.</div>
+        ${hipster ? `
+        <div style="padding-top: 8px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.05)">
+            <div style="color:var(--t1);font-weight:bold;font-size:14px">${hipster}</div>
+            <div style="font-size:12px;color:var(--gold)">${maxH} lần đi ngược đám đông</div>
+        </div>
+        ` : '<div style="font-size:12px;color:var(--t3)">Chưa có...</div>'}
+      </div>`;
+      
+      // 7. Ông Hoàng Bất Phân Thắng Bại
+      htmlOut += `<div style="${cardStyle}">
+        <div style="font-size:24px">🤝</div>
+        <div style="font-weight:600;color:var(--t1)">Ông Hoàng Hòa</div>
+        <div style="font-size:12px;color:var(--t3)">Người có niềm tin mãnh liệt rằng mọi trận đấu đều kết thúc với tỷ số hòa.</div>
+        ${drawMaster ? `
+        <div style="padding-top: 8px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.05)">
+            <div style="color:var(--t1);font-weight:bold;font-size:14px">${drawMaster}</div>
+            <div style="font-size:12px;color:var(--gold)">${maxDraws} lần chốt kèo Hòa</div>
+        </div>
+        ` : '<div style="font-size:12px;color:var(--t3)">Chưa có...</div>'}
+      </div>`;
+      
+
+      // ── 8 Hạng mục hài hước mới ─────────────────────────────────────────
+
+      // 8. Kẻ Trung Thành (luôn chọn 1 đội cụ thể)
+      {
+        const fanCount = {};
+        done.forEach(m => {
+          USERS.forEach(u => {
+            const p = S.preds[u]?.[m.id];
+            if (!p || p === 'Hòa') return;
+            fanCount[u] = fanCount[u] || {};
+            fanCount[u][p] = (fanCount[u][p]||0) + 1;
+          });
+        });
+        let superfan = null, superfanTeam = null, superfanCount = -1;
+        USERS.forEach(u => {
+          if (!fanCount[u]) return;
+          Object.entries(fanCount[u]).forEach(([team, cnt]) => {
+            if (cnt > superfanCount) { superfanCount = cnt; superfan = u; superfanTeam = team; }
+          });
+        });
+        htmlOut += `<div style="${cardStyle}">
+          <div style="font-size:24px">🎽</div>
+          <div style="font-weight:600;color:var(--t1)">Fan Cuồng Bất Trị</div>
+          <div style="font-size:12px;color:var(--t3)">Người "ưu ái" cay cú một đội nhất quán nhất. Không phải fan, là tín đồ!</div>
+          ${superfan ? `<div style="padding-top:8px;margin-top:8px;border-top:1px solid rgba(255,255,255,0.05)">
+            <div style="color:#f472b6;font-weight:bold;font-size:14px">${superfan}</div>
+            <div style="font-size:12px;color:var(--gold)">Chọn ${superfanTeam} ${superfanCount} lần 🤣</div>
+          </div>` : '<div style="font-size:12px;color:var(--t3)">Chưa lộ diện...</div>'}
+        </div>`;
+      }
+
+      // 9. Người Không Bao Giờ Hòa (không bao giờ chọn Hòa)
+      {
+        const noDrawUsers = USERS.filter(u => {
+          const myPreds = done.map(m => S.preds[u]?.[m.id]).filter(Boolean);
+          return myPreds.length > 5 && myPreds.every(p => p !== 'Hòa');
+        });
+        htmlOut += `<div style="${cardStyle}">
+          <div style="font-size:24px">🙅‍♂️</div>
+          <div style="font-weight:600;color:var(--t1)">Dị Ứng Kèo Hòa</div>
+          <div style="font-size:12px;color:var(--t3)">Trong từ điển của họ không tồn tại từ "Hòa". Hoặc thắng, hoặc thua, không có điểm giữa.</div>
+          ${noDrawUsers.length > 0 ? `<div style="padding-top:8px;margin-top:8px;border-top:1px solid rgba(255,255,255,0.05)">
+            <div style="color:#fb923c;font-weight:bold;font-size:14px">${noDrawUsers.join(', ')}</div>
+            <div style="font-size:12px;color:var(--t3)">0 lần chọn Hòa 😤</div>
+          </div>` : '<div style="font-size:12px;color:var(--t3)">Ai cũng yêu kèo Hòa hết...</div>'}
+        </div>`;
+      }
+
+      // 10. Kẻ Copy Bài (nhiều lần trùng dự đoán nhất với 1 người khác)
+      {
+        let maxSame = -1, copyCat = null, copyTarget = null;
+        for (let i = 0; i < USERS.length; i++) {
+          for (let j = i+1; j < USERS.length; j++) {
+            const u1 = USERS[i], u2 = USERS[j];
+            let same = 0;
+            done.forEach(m => {
+              if (S.preds[u1]?.[m.id] && S.preds[u1]?.[m.id] === S.preds[u2]?.[m.id]) same++;
+            });
+            if (same > maxSame) { maxSame = same; copyCat = u1; copyTarget = u2; }
+          }
+        }
+        htmlOut += `<div style="${cardStyle}">
+          <div style="font-size:24px">🕵️</div>
+          <div style="font-weight:600;color:var(--t1)">Cặp Đôi Tâm Đầu Ý Hợp</div>
+          <div style="font-size:12px;color:var(--t3)">Hai người này chọn giống nhau nhiều đến mức đáng ngờ. Một bên đang copy hay cả hai đều giỏi như nhau?</div>
+          ${copyCat && maxSame > 0 ? `<div style="padding-top:8px;margin-top:8px;border-top:1px solid rgba(255,255,255,0.05)">
+            <div style="color:#a78bfa;font-weight:bold;font-size:14px">${copyCat} 🤝 ${copyTarget}</div>
+            <div style="font-size:12px;color:var(--gold)">Trùng nhau ${maxSame} trận 👀</div>
+          </div>` : '<div style="font-size:12px;color:var(--t3)">Chưa đủ data...</div>'}
+        </div>`;
+      }
+
+      // 11. Kẻ Đặt Cược Cuối Cùng (luôn đổi dự đoán sát deadline)
+      {
+        let lateChanger = null, maxLateChanges = -1;
+        if (S.userCounts) {
+          USERS.forEach(u => {
+            let lateCount = 0;
+            Object.keys(S.userCounts).forEach(key => {
+              if (key.startsWith(u + '_') && S.userCounts[key] > 2) lateCount++;
+            });
+            if (lateCount > maxLateChanges && lateCount > 0) { maxLateChanges = lateCount; lateChanger = u; }
+          });
+        }
+        htmlOut += `<div style="${cardStyle}">
+          <div style="font-size:24px">⏰</div>
+          <div style="font-weight:600;color:var(--t1)">Chúa Tể Phút Chót</div>
+          <div style="font-size:12px;color:var(--t3)">Người đổi dự đoán nhiều nhất và còn bị phạt phí đổi kèo. Bấn loạn đến mức trả tiền để... tiếp tục bấn loạn.</div>
+          ${lateChanger ? `<div style="padding-top:8px;margin-top:8px;border-top:1px solid rgba(255,255,255,0.05)">
+            <div style="color:var(--red);font-weight:bold;font-size:14px">${lateChanger}</div>
+            <div style="font-size:12px;color:var(--gold)">${maxLateChanges} lần bị phạt phí đổi kèo 🤦</div>
+          </div>` : '<div style="font-size:12px;color:var(--t3)">Mọi người đều nhất quán!</div>'}
+        </div>`;
+      }
+
+      // 12. Nhà tiên tri ngược (đoán nhiều nhất và tỷ lệ sai cao nhất)
+      {
+        let jinx = null, worstAcc = 2;
+        USERS.forEach(u => {
+          if (total[u] >= 5) {
+            const acc = correct[u] / total[u];
+            if (acc < worstAcc) { worstAcc = acc; jinx = u; }
+          }
+        });
+        htmlOut += `<div style="${cardStyle}">
+          <div style="font-size:24px">🤡</div>
+          <div style="font-weight:600;color:var(--t1)">Bùa Ngải Ngược Chiều</div>
+          <div style="font-size:12px;color:var(--t3)">Đội nào được người này chọn thì gần như... chắc chắn thua. Tài năng đặc biệt: đoán sai một cách đáng kinh ngạc.</div>
+          ${jinx ? `<div style="padding-top:8px;margin-top:8px;border-top:1px solid rgba(255,255,255,0.05)">
+            <div style="color:var(--red);font-weight:bold;font-size:14px">${jinx}</div>
+            <div style="font-size:12px;color:var(--gold)">Tỷ lệ đúng chỉ ${Math.round(worstAcc*100)}% 💀</div>
+          </div>` : '<div style="font-size:12px;color:var(--t3)">Chưa đủ data...</div>'}
+        </div>`;
+      }
+
+      // 13. Người dự đoán ít nhất (laziest)
+      {
+        const predCounts = {};
+        USERS.forEach(u => {
+          predCounts[u] = S.matches ? S.matches.filter(m => S.preds[u]?.[m.id]).length : 0;
+        });
+        let laziest = null, minPreds = Infinity;
+        USERS.forEach(u => { if (predCounts[u] < minPreds) { minPreds = predCounts[u]; laziest = u; } });
+        const totalM = S.matches ? S.matches.length : 104;
+        htmlOut += `<div style="${cardStyle}">
+          <div style="font-size:24px">🛋️</div>
+          <div style="font-weight:600;color:var(--t1)">Hoàng Tử Lười Biếng</div>
+          <div style="font-size:12px;color:var(--t3)">Thành viên tham gia cho có mặt, dự đoán ít nhất nhóm. Không phải lười, chỉ là "chọn lọc" thôi!</div>
+          ${laziest ? `<div style="padding-top:8px;margin-top:8px;border-top:1px solid rgba(255,255,255,0.05)">
+            <div style="color:#6b7280;font-weight:bold;font-size:14px">${laziest}</div>
+            <div style="font-size:12px;color:var(--gold)">Chỉ dự đoán ${minPreds}/${totalM} trận 😴</div>
+          </div>` : ''}
+        </div>`;
+      }
+
+      // 14. Triết gia (đoán đúng nhiều trận hòa nhất)
+      {
+        const drawCorrect = {};
+        USERS.forEach(u => { drawCorrect[u] = 0; });
+        done.forEach(m => {
+          if (m.result !== 'Hòa') return;
+          USERS.forEach(u => {
+            if (S.preds[u]?.[m.id] === 'Hòa') drawCorrect[u]++;
+          });
+        });
+        let drawGenius = null, maxDC = -1;
+        USERS.forEach(u => { if (drawCorrect[u] > maxDC && drawCorrect[u] > 0) { maxDC = drawCorrect[u]; drawGenius = u; } });
+        htmlOut += `<div style="${cardStyle}">
+          <div style="font-size:24px">☯️</div>
+          <div style="font-weight:600;color:var(--t1)">Triết Gia Kèo Hòa</div>
+          <div style="font-size:12px;color:var(--t3)">Đoán đúng nhiều trận Hòa nhất. Một tâm hồn đạt đến cảnh giới "vô tranh" — không phải trắng hay đen, mà là xám.</div>
+          ${drawGenius ? `<div style="padding-top:8px;margin-top:8px;border-top:1px solid rgba(255,255,255,0.05)">
+            <div style="color:#34d399;font-weight:bold;font-size:14px">${drawGenius}</div>
+            <div style="font-size:12px;color:var(--gold)">Đoán đúng ${maxDC} kèo Hòa 🧘</div>
+          </div>` : '<div style="font-size:12px;color:var(--t3)">Không ai đủ thâm sâu...</div>'}
+        </div>`;
+      }
+
+      // 15. Người đoán đúng trận shock nhất (đoán đúng khi ít nhất 70% sai)
+      {
+        let shockHeroMatch = null, shockHeroUser = null, maxShockRatio = -1;
+        done.forEach(m => {
+          const allPreds = USERS.map(u => S.preds[u]?.[m.id]).filter(Boolean);
+          if (allPreds.length < 4) return;
+          const wrongCount = allPreds.filter(p => p !== getPredResult(m)).length;
+          const wrongRatio = wrongCount / allPreds.length;
+          if (wrongRatio >= 0.7) {
+            USERS.forEach(u => {
+              if (S.preds[u]?.[m.id] === getPredResult(m) && wrongRatio > maxShockRatio) {
+                maxShockRatio = wrongRatio; shockHeroMatch = m; shockHeroUser = u;
+              }
+            });
+          }
+        });
+        htmlOut += `<div style="${cardStyle}">
+          <div style="font-size:24px">💎</div>
+          <div style="font-weight:600;color:var(--t1)">Người Đứng Giữa Bão</div>
+          <div style="font-size:12px;color:var(--t3)">Khi cả nhóm hỗn loạn, người này lạnh lùng đoán đúng trận gây sốc nhất. Máu lạnh đến đáng sợ.</div>
+          ${shockHeroUser ? `<div style="padding-top:8px;margin-top:8px;border-top:1px solid rgba(255,255,255,0.05)">
+            <div style="color:#38bdf8;font-weight:bold;font-size:14px">${shockHeroUser}</div>
+            <div style="font-size:12px;color:var(--t3)">Khi ${Math.round(maxShockRatio*100)}% sai...</div>
+            <div style="font-size:13px;color:var(--gold);font-weight:bold">${shockHeroMatch.team1} ${shockHeroMatch.score1}-${shockHeroMatch.score2} ${shockHeroMatch.team2}</div>
+          </div>` : '<div style="font-size:12px;color:var(--t3)">Chưa có trận gây sốc...</div>'}
+        </div>`;
+      }
+
+      con.innerHTML = htmlOut;
+  } catch(e) {
+      console.error(e);
+      document.getElementById('fun-stats-con').innerHTML = '<div class="empty" style="color:var(--red)">Lỗi: ' + e.message + '</div>';
+  }
+}
+
+
+// ===== BRACKET =====
+const FLAG = {
+  'USA':'🇺🇸','Mexico':'🇲🇽','Canada':'🇨🇦','Germany':'🇩🇪','France':'🇫🇷','Brazil':'🇧🇷','Argentina':'🇦🇷','Spain':'🇪🇸',
+  'England':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','Portugal':'🇵🇹','Netherlands':'🇳🇱','Belgium':'🇧🇪','Italy':'🇮🇹','Croatia':'🇭🇷','Uruguay':'🇺🇾','Japan':'🇯🇵',
+  'South Korea':'🇰🇷','Morocco':'🇲🇦','Senegal':'🇸🇳','Ecuador':'🇪🇨','Colombia':'🇨🇴','Switzerland':'🇨🇭','Poland':'🇵🇱','Denmark':'🇩🇰',
+  'Serbia':'🇷🇸','Australia':'🇦🇺','Iran':'🇮🇷','Saudi Arabia':'🇸🇦','Tunisia':'🇹🇳','Cameroon':'🇨🇲','Ghana':'🇬🇭','South Africa':'🇿🇦',
+  'Algeria':'🇩🇿','Egypt':'🇪🇬','Nigeria':'🇳🇬','DR Congo':'🇨🇩','Ivory Coast':'🇨🇮','Mali':'🇲🇱',
+  'Qatar':'🇶🇦','Turkey':'🇹🇷','Türkiye':'🇹🇷','Greece':'🇬🇷','Austria':'🇦🇹','Ukraine':'🇺🇦','Czech Republic':'🇨🇿',
+  'Slovakia':'🇸🇰','Hungary':'🇭🇺','Romania':'🇷🇴','Slovenia':'🇸🇮','Albania':'🇦🇱','Scotland':'🏴󠁧󠁢󠁳󠁣󠁴󠁿','Wales':'🏴󠁧󠁢󠁷󠁬󠁳󠁿',
+  'Chile':'🇨🇱','Peru':'🇵🇪','Venezuela':'🇻🇪','Paraguay':'🇵🇾','Bolivia':'🇧🇴','Costa Rica':'🇨🇷','Panama':'🇵🇦','Honduras':'🇭🇳',
+  'Jamaica':'🇯🇲','New Zealand':'🇳🇿','Indonesia':'🇮🇩','China':'🇨🇳','Iraq':'🇮🇶','Uzbekistan':'🇺🇿','Jordan':'🇯🇴',
+  'Cabo Verde':'🇨🇻','Bosnia and Herzegovina':'🇧🇦'
+};
+function getFlag(n){ return FLAG[n] || '⚽'; }
+
+
+  function renderGroupTables() {
+    const cons = [document.getElementById('bk-groups-con'), document.getElementById('predict-groups-con')].filter(Boolean);
+    if (!cons.length) return;
+    
+    // Calculate full table stats from S.matches
+    const gd = {};
+    (S.matches || []).forEach(m => {
+      const r = (m.round || '').toUpperCase();
+      if (!r.includes('VÒNG BẢNG')) return;
+      const grp = (m.group || '').trim();
+      if (!grp) return;
+      if (!gd[grp]) gd[grp] = {};
+      
+      const t1 = m.team1, t2 = m.team2;
+      [t1, t2].forEach(tm => {
+        if (tm && !gd[grp][tm]) gd[grp][tm] = { mp:0, w:0, d:0, l:0, gf:0, ga:0, gd:0, pts:0, name: tm };
+      });
+      
+      if (m.score1 !== null && m.score2 !== null) {
+        const s1 = Number(m.score1), s2 = Number(m.score2);
+        if (gd[grp][t1]) {
+          gd[grp][t1].mp++; gd[grp][t1].gf += s1; gd[grp][t1].ga += s2; gd[grp][t1].gd += (s1-s2);
+          if (s1 > s2) { gd[grp][t1].w++; gd[grp][t1].pts += 3; }
+          else if (s1 < s2) { gd[grp][t1].l++; }
+          else { gd[grp][t1].d++; gd[grp][t1].pts += 1; }
+        }
+        if (gd[grp][t2]) {
+          gd[grp][t2].mp++; gd[grp][t2].gf += s2; gd[grp][t2].ga += s1; gd[grp][t2].gd += (s2-s1);
+          if (s2 > s1) { gd[grp][t2].w++; gd[grp][t2].pts += 3; }
+          else if (s2 < s1) { gd[grp][t2].l++; }
+          else { gd[grp][t2].d++; gd[grp][t2].pts += 1; }
+        }
+      }
+    });
+
+    // Generate HTML
+    let htmlStr = '';
+    const groupNames = Object.keys(gd).sort();
+    
+    if (groupNames.length === 0) {
+      cons.forEach(c => c.innerHTML = '');
+      return;
+    }
+
+    groupNames.forEach(grp => {
+      const teams = Object.values(gd[grp]).sort((a,b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+      
+      let tbody = '';
+      teams.forEach((t, idx) => {
+        tbody += `
+          <tr class="grp-rank-${idx+1}">
+            <td>${idx+1}</td>
+            <td><div class="grp-col-team">${flag(t.name)} ${short(t.name)}</div></td>
+            <td>${t.mp}</td>
+            <td>${t.w}</td>
+            <td>${t.d}</td>
+            <td>${t.l}</td>
+            <td>${t.gd}</td>
+            <td style="font-weight:bold;">${t.pts}</td>
+          </tr>
+        `;
+      });
+
+      htmlStr += `
+        <div class="bk-grp-card">
+          <div class="bk-grp-title">${grp}</div>
+          <table class="bk-grp-table">
+            <thead>
+              <tr>
+                <th style="width:20px;">#</th>
+                <th style="text-align:left;">Team</th>
+                <th>MP</th>
+                <th>W</th>
+                <th>D</th>
+                <th>L</th>
+                <th>GD</th>
+                <th>Pts</th>
+              </tr>
+            </thead>
+            <tbody>${tbody}</tbody>
+          </table>
+        </div>
+      `;
+    });
+
+    cons.forEach(c => c.innerHTML = htmlStr);
+  }
+
+  const CODE_MAP = {
+  'Mexico':'MEX', 'South Africa':'RSA', 'South Korea':'KOR', 'Czech Republic':'CZE',
+  'Canada':'CAN', 'Bosnia and Herzegovina':'BIH', 'Qatar':'QAT', 'Switzerland':'SUI',
+  'USA':'USA', 'Paraguay':'PAR', 'Australia':'AUS', 'Türkiye':'TUR',
+  'Brazil':'BRA', 'Morocco':'MAR', 'Haiti':'HAI', 'Scotland':'SCO',
+  'Germany':'GER', 'Curaçao':'CUW', 'Ivory Coast':'CIV', 'Ecuador':'ECU',
+  'Netherlands':'NED', 'Japan':'JPN', 'Sweden':'SWE', 'Tunisia':'TUN',
+  'Spain':'ESP', 'Cabo Verde':'CPV', 'Saudi Arabia':'KSA', 'Uruguay':'URU',
+  'Belgium':'BEL', 'Egypt':'EGY', 'Iran':'IRN', 'New Zealand':'NZL',
+  'France':'FRA', 'Senegal':'SEN', 'Iraq':'IRQ', 'Norway':'NOR',
+  'Argentina':'ARG', 'Algeria':'ALG', 'Austria':'AUT', 'Jordan':'JOR',
+  'Portugal':'POR', 'DR Congo':'COD', 'Uzbekistan':'UZB', 'Colombia':'COL',
+  'England':'ENG', 'Croatia':'CRO', 'Ghana':'GHA', 'Panama':'PAN'
+};
+
+function renderBracket() {
+  renderGroupTables();
+  const con = document.getElementById('bracket-con');
+  if (!con) return;
+  if (!S.matches || S.matches.length === 0) {
+    con.innerHTML = '<div class="empty">Chưa có dữ liệu trận đấu.</div>';
+    return;
+  }
+
+  const byRound = {};
+  S.matches.forEach(m => {
+    const r = (m.round||'').toUpperCase().trim();
+    if (!byRound[r]) byRound[r] = [];
+    byRound[r].push(m);
+  });
+  const sort = arr => (arr||[]).sort((a,b) => a.id - b.id);
+
+  const r32 = sort(byRound['VÒNG 32 ĐỘI']);
+  const r16 = sort(byRound['VÒNG 16 ĐỘI']);
+  const qf  = sort(byRound['TỨ KẾT']);
+  const sf  = sort(byRound['BÁN KẾT']);
+  const f   = sort(byRound['CHUNG KẾT']);
+  const tp  = sort(byRound['TRANH HẠNG 3']);
+
+  const half = arr => [arr.slice(0, Math.ceil(arr.length/2)), arr.slice(Math.ceil(arr.length/2))];
+  const sortByIds = (arr, ids) => ids.map(id => arr.find(m => m.id === id)).filter(Boolean);
+
+  // Override match pairings to match the visual tree structure of the image
+  const overrides = {
+    89: { t1: 'Thắng Match 75', t2: 'Thắng Match 78' },
+    90: { t1: 'Thắng Match 73', t2: 'Thắng Match 76' },
+    91: { t1: 'Thắng Match 84', t2: 'Thắng Match 83' },
+    92: { t1: 'Thắng Match 82', t2: 'Thắng Match 81' },
+    93: { t1: 'Thắng Match 74', t2: 'Thắng Match 77' },
+    94: { t1: 'Thắng Match 79', t2: 'Thắng Match 80' },
+    95: { t1: 'Thắng Match 87', t2: 'Thắng Match 86' },
+    96: { t1: 'Thắng Match 85', t2: 'Thắng Match 88' },
+    97: { t1: 'Thắng M89', t2: 'Thắng M90' },
+    98: { t1: 'Thắng M91', t2: 'Thắng M92' },
+    99: { t1: 'Thắng M93', t2: 'Thắng M94' },
+   100: { t1: 'Thắng M95', t2: 'Thắng M96' }
+  };
+  S.matches.forEach(m => {
+    if (overrides[m.id]) {
+      m.team1 = overrides[m.id].t1;
+      m.team2 = overrides[m.id].t2;
+    }
+  });
+
+  let r32L = sortByIds(r32, [75, 78, 73, 76, 84, 83, 82, 81]);
+  let r32R = sortByIds(r32, [74, 77, 79, 80, 87, 86, 85, 88]);
+  let r16L = sortByIds(r16, [89, 90, 91, 92]);
+  let r16R = sortByIds(r16, [93, 94, 95, 96]);
+  let qfL  = sortByIds(qf, [97, 98]);
+  let qfR  = sortByIds(qf, [99, 100]);
+  let sfL  = sortByIds(sf, [101]);
+  let sfR  = sortByIds(sf, [102]);
+
+  // Fallback for missing/incomplete data
+  if (r32L.length < 8) [r32L, r32R] = half(r32);
+  if (r16L.length < 4) [r16L, r16R] = half(r16);
+  if (qfL.length < 2)  [qfL, qfR] = half(qf);
+  if (sfL.length < 1)  [sfL, sfR] = half(sf);
+  const final = f[0]||null;
+  const third = tp[0]||null;
+  const hasR32 = r32.length > 0;
+
+  const rndCls = {
+    'VÒNG 32 ĐỘI':'rnd-r32','VÒNG 16 ĐỘI':'rnd-r16',
+    'TỨ KẾT':'rnd-qf','BÁN KẾT':'rnd-sf','CHUNG KẾT':'rnd-f','TRANH HẠNG 3':'rnd-f'
+  };
+
+  function mkTeam(name, score, won, tbd, isRight) {
+    const cls = tbd ? 'tbd' : (won===true ? 'winner' : won===false ? 'loser' : '');
+    const sc  = (score!==null && score!==undefined) ? score : '';
+    let shortName = name;
+    if (name && CODE_MAP[name]) shortName = CODE_MAP[name];
+    else if (name && name.includes('Thắng')) shortName = name.replace('Thắng ', '');
+    else if (name && name.includes('Bảng')) shortName = name.replace('Bảng ', '');
+    
+    if (isRight) {
+      return `<div class="bk-team ${cls}">
+        <span class="bk-flag">${tbd ? '⬜' : flag(name)}</span>
+        <span class="bk-name">${shortName||'TBD'}</span>
+        <span class="bk-score">${sc}</span>
+      </div>`;
+    }
+    return `<div class="bk-team ${cls}">
+      <span class="bk-flag">${tbd ? '⬜' : flag(name)}</span>
+      <span class="bk-name">${shortName||'TBD'}</span>
+      <span class="bk-score">${sc}</span>
+    </div>`;
+  }
+
+
+
+  function resolveWinner(m) {
+    if (!m) return null;
+    if (m.score1 !== null && m.score2 !== null) {
+      if (m.score1 > m.score2) return m.team1;
+      if (m.score2 > m.score1) return m.team2;
+    }
+    if (m.result && m.result !== 'Hòa') return m.result;
+    return null;
+  }
+  
+  function resolveLoser(m) {
+    if (!m) return null;
+    if (m.score1 !== null && m.score2 !== null) {
+      if (m.score1 > m.score2) return m.team2;
+      if (m.score2 > m.score1) return m.team1;
+    }
+    if (m.result && m.result !== 'Hòa') {
+      return m.result === m.team1 ? m.team2 : m.team1;
+    }
+    return null;
+  }
+
+  function resolveTeamName(t) {
+    if (!t) return t;
+    let match;
+    // Format: "Thắng Match 75"
+    if ((match = t.match(/Thắng Match (\d+)/i))) {
+      let mId = parseInt(match[1]);
+      let m = S.matches.find(x => x.id === mId);
+      let w = resolveWinner(m);
+      if (w) return resolveTeamName(w);
+    }
+    if ((match = t.match(/Thắng Tứ kết (\d+)/i))) {
+      let mId = 96 + parseInt(match[1]);
+      let m = S.matches.find(x => x.id === mId);
+      let w = resolveWinner(m);
+      if (w) return resolveTeamName(w);
+    }
+    if ((match = t.match(/Thắng Bán kết (\d+)/i))) {
+      let mId = 100 + parseInt(match[1]);
+      let m = S.matches.find(x => x.id === mId);
+      let w = resolveWinner(m);
+      if (w) return resolveTeamName(w);
+    }
+    if ((match = t.match(/Thua Bán kết (\d+)/i))) {
+      let mId = 100 + parseInt(match[1]);
+      let m = S.matches.find(x => x.id === mId);
+      let l = resolveLoser(m);
+      if (l) return resolveTeamName(l);
+    }
+    
+    // Group standings lookup
+    if ((match = t.match(/Nh[aâấ]t Bảng ([A-L])/i))) {
+      const st = getGroupStandings();
+      const grp = 'Bảng ' + match[1].toUpperCase();
+      if (st[grp] && st[grp][0]) return st[grp][0];
+    }
+    if ((match = t.match(/Nh[iì] Bảng ([A-L])/i))) {
+      const st = getGroupStandings();
+      const grp = 'Bảng ' + match[1].toUpperCase();
+      if (st[grp] && st[grp][1]) return st[grp][1];
+    }
+    if ((match = t.match(/(?:3rd|Ba|Hạng 3|Đội 3) Bảng ([A-L])/i))) {
+      const st = getGroupStandings();
+      const grp = 'Bảng ' + match[1].toUpperCase();
+      if (st[grp] && st[grp][2]) return st[grp][2];
+    }
+    return t;
+  }
+
+  // Compute group standings locally from S.matches (fallback if Apps Script not redeployed)
+  let _cachedStandings = null;
+  function getGroupStandings() {
+    if (S.groupStandings && Object.keys(S.groupStandings).length > 0) return S.groupStandings;
+    if (_cachedStandings) return _cachedStandings;
+    const gd = {};
+    (S.matches || []).forEach(m => {
+      const r = (m.round || '').toUpperCase();
+      if (!r.includes('VÒNG BẢNG')) return;
+      if (m.score1 === null || m.score2 === null) return;
+      const grp = (m.group || '').trim();
+      if (!grp) return;
+      if (!gd[grp]) gd[grp] = {};
+      const s1 = Number(m.score1), s2 = Number(m.score2);
+      const t1 = m.team1, t2 = m.team2;
+      [t1, t2].forEach(tm => {
+        if (!gd[grp][tm]) gd[grp][tm] = { pts:0, gf:0, ga:0, gd:0 };
+      });
+      gd[grp][t1].gf += s1; gd[grp][t1].ga += s2; gd[grp][t1].gd += (s1-s2);
+      gd[grp][t2].gf += s2; gd[grp][t2].ga += s1; gd[grp][t2].gd += (s2-s1);
+      if (s1 > s2)      { gd[grp][t1].pts += 3; }
+      else if (s1 < s2) { gd[grp][t2].pts += 3; }
+      else              { gd[grp][t1].pts += 1; gd[grp][t2].pts += 1; }
+    });
+    const result = {};
+    Object.entries(gd).forEach(([grp, teams]) => {
+      result[grp] = Object.entries(teams)
+        .sort(([,a],[,b]) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf)
+        .map(([name]) => name);
+    });
+    _cachedStandings = result;
+    return result;
+  }
+
+  function mkMatch(m, isRight) {
+    if (!m) return `<div class="bk-slot"><div class="bk-match tbd-match">
+      ${mkTeam(null,null,null,true,isRight)}${mkTeam(null,null,null,true,isRight)}</div></div>`;
+    const done = m.score1!==null && m.score2!==null;
+    const w1 = done ? (m.result===m.team1||m.score1>m.score2) : null;
+    const w2 = done ? (m.result===m.team2||m.score2>m.score1) : null;
+    const rc = rndCls[(m.round||'').toUpperCase().trim()]||'';
+    let t1 = resolveTeamName(m.team1);
+    let t2 = resolveTeamName(m.team2);
+    // Determine if it's considered TBD visually if the resolved name still contains placeholder words
+    let tbd1 = !t1 || t1.toLowerCase().includes('thắng') || t1.toLowerCase().includes('thua') || t1.toLowerCase().includes('nhất') || t1.toLowerCase().includes('nhì') || t1.toLowerCase().includes('đội thứ');
+    let tbd2 = !t2 || t2.toLowerCase().includes('thắng') || t2.toLowerCase().includes('thua') || t2.toLowerCase().includes('nhất') || t2.toLowerCase().includes('nhì') || t2.toLowerCase().includes('đội thứ');
+
+    return `<div class="bk-slot"><div class="bk-match ${rc} ${done?'match-done':''}">
+      ${m.id ? `<div class="bk-matchid">M${m.id}${m.date ? ' &bull; ' + m.date.substring(0,5) + (m.time ? ' ' + m.time : '') : ''}</div>`:''}
+      ${mkTeam(t1, done?m.score1:null, w1, tbd1, isRight)}
+      ${mkTeam(t2, done?m.score2:null, w2, tbd2, isRight)}
+    </div></div>`;
+  }
+
+  function mkCol(matches, cls) {
+    const isRight = cls && cls.includes('col-right');
+    return `<div class="bracket-col ${cls||''}">${matches.map(m=>mkMatch(m, isRight)).join('')}</div>`;
+  }
+
+  // ── Labels ──────────────────────────────────────────────────────────────────
+  const lblDefs = hasR32
+    ? [{t:'VÒNG 32',c:'lbl-r32'},{t:'VÒNG 16',c:'lbl-r16'},{t:'TỨ KẾT',c:'lbl-qf'},{t:'BÁN KẾT',c:'lbl-sf'},{t:'⚽ CHUNG KẾT',c:'lbl-c'},{t:'BÁN KẾT',c:'lbl-sf'},{t:'TỨ KẾT',c:'lbl-qf'},{t:'VÒNG 16',c:'lbl-r16'},{t:'VÒNG 32',c:'lbl-r32'}]
+    : [{t:'VÒNG 16',c:'lbl-r16'},{t:'TỨ KẾT',c:'lbl-qf'},{t:'BÁN KẾT',c:'lbl-sf'},{t:'⚽ CHUNG KẾT',c:'lbl-c'},{t:'BÁN KẾT',c:'lbl-sf'},{t:'TỨ KẾT',c:'lbl-qf'},{t:'VÒNG 16',c:'lbl-r16'}];
+  const lblRow = `<div class="bracket-label-row">${lblDefs.map(l=>`<div class="bk-lbl ${l.c}">${l.t}</div>`).join('')}</div>`;
+
+  // ── Center ──────────────────────────────────────────────────────────────────
+  const fDone = final && final.score1!==null && final.score2!==null;
+  const champ = fDone ? (final.score1>final.score2?final.team1:final.team2) : null;
+  const centerHTML = `<div class="bracket-col col-center">
+    <div class="bk-final-wrap">
+      <div class="bk-trophy-ring">🏆</div>
+      <div class="bk-final-card bk-match rnd-f">
+        <div class="bk-final-label">⚽ CHUNG KẾT</div>
+        ${mkTeam(final?resolveTeamName(final.team1):null, fDone?final.score1:null, fDone&&final.score1>final.score2, !final || resolveTeamName(final.team1).includes('Thắng'))}
+        ${mkTeam(final?resolveTeamName(final.team2):null, fDone?final.score2:null, fDone&&final.score2>final.score1, !final || resolveTeamName(final.team2).includes('Thắng'))}
+      </div>
+      ${champ?`<div class="bk-champion-banner">
+        <div class="bk-champion-sub">🥇 Vô Địch</div>
+        <div class="bk-champion-name">${champ ? flag(champ) + ' ' + champ : 'Chờ chung kết'}</div>
+      </div>`:''}
+      <div class="bk-3rd-card bk-match rnd-f">
+        <div class="bk-3rd-label">🥉 HẠNG BA</div>
+        ${mkTeam(third?resolveTeamName(third.team1):null,(third&&third.score1!==null)?third.score1:null,null,!third || resolveTeamName(third.team1).includes('Thua'))}
+        ${mkTeam(third?resolveTeamName(third.team2):null,(third&&third.score2!==null)?third.score2:null,null,!third || resolveTeamName(third.team2).includes('Thua'))}
+      </div>
+    </div>
+  </div>`;
+
+  // ── Stage ──────────────────────────────────────────────────────────────────
+  let stage = '<div class="bracket-stage">';
+  if (hasR32) stage += mkCol(r32L, 'col-r32');
+  stage += mkCol(r16L, 'col-r16');
+  stage += mkCol(qfL,  'col-qf');
+  stage += mkCol(sfL,  'col-sf');
+  stage += centerHTML;
+  stage += mkCol(sfR,  'col-sf col-right');
+  stage += mkCol(qfR,  'col-qf col-right');
+  stage += mkCol(r16R, 'col-r16 col-right');
+  if (hasR32) stage += mkCol(r32R, 'col-r32 col-right');
+  stage += '</div>';
+
+  con.innerHTML = `
+    <div class="bracket-swipe-hint"><span>← </span>Vuốt ngang để xem toàn bộ<span> →</span></div>
+    <div class="bracket-wrap">${lblRow}${stage}</div>
+  `;
+
+  // Draw SVG connector lines after DOM is ready
+  requestAnimationFrame(() => drawBracketLines(con.querySelector('.bracket-wrap')));
+}
+
+function drawBracketLines(wrap) {
+  if (!wrap) return;
+  const old = wrap.querySelector('.bk-svg');
+  if (old) old.remove();
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.classList.add('bk-svg');
+  const wRect = wrap.getBoundingClientRect();
+  svg.setAttribute('width',  wRect.width);
+  svg.setAttribute('height', wRect.height);
+  wrap.appendChild(svg);
+
+  // Round colors: r32 → r16 → qf → sf
+  const COLORS = {
+    'col-r32':['#60a5fa','#3b82f6'], 'col-r16':['#a78bfa','#7c3aed'],
+    'col-qf':['#34d399','#059669'],  'col-sf':['#fb923c','#ea580c']
+  };
+  const DEFAULT_COLOR = '#4b5563';
+
+  function linePath(x1,y1, x2,y2, ex,ey, x3,y3) {
+    // Bracket elbow: from (x1,y1) right to (ex,y1), then vert to (ex,ey), then right to (x3,y3)
+    // and from (x2,y2) right to (ex,y2)
+    return `M${x1},${y1}H${ex}V${y2}M${x2},${y2}H${ex}M${ex},${ey}H${x3}`;
+  }
+
+  function addPath(d, color, opacity) {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d);
+    p.setAttribute('stroke', color||DEFAULT_COLOR);
+    p.setAttribute('stroke-width', '1.5');
+    p.setAttribute('stroke-opacity', opacity||'0.6');
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke-linecap', 'round');
+    p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+  }
+
+  function addLine(x1,y1,x2,y2,color,opacity) {
+    const l = document.createElementNS(NS,'line');
+    l.setAttribute('x1',x1); l.setAttribute('y1',y1);
+    l.setAttribute('x2',x2); l.setAttribute('y2',y2);
+    l.setAttribute('stroke',color||DEFAULT_COLOR);
+    l.setAttribute('stroke-width','1.5');
+    l.setAttribute('stroke-opacity',opacity||'0.6');
+    l.setAttribute('stroke-linecap','round');
+    svg.appendChild(l);
+  }
+
+  function getSlotCenterY(slot) {
+    const r = slot.getBoundingClientRect();
+    return r.top - wRect.top + r.height / 2;
+  }
+  function getMatchRight(slot) {
+    const m = slot.querySelector('.bk-match');
+    if (!m) return slot.getBoundingClientRect().right - wRect.left;
+    return m.getBoundingClientRect().right - wRect.left;
+  }
+  function getMatchLeft(slot) {
+    const m = slot.querySelector('.bk-match');
+    if (!m) return slot.getBoundingClientRect().left - wRect.left;
+    return m.getBoundingClientRect().left - wRect.left;
+  }
+
+  // Get all columns in order
+  const allCols = [...wrap.querySelectorAll('.bracket-col:not(.col-center)')];
+  const centerEl = wrap.querySelector('.col-center');
+  const centerIdx = allCols.length / 2; // since left + right are symmetric
+
+  // Left columns (flow left → center)
+  const leftCols  = allCols.filter(c => !c.classList.contains('col-right'));
+  // Right columns (flow right → center)
+  const rightCols = allCols.filter(c => c.classList.contains('col-right'));
+
+  // Determine color from class list
+  function colColor(col) {
+    for (const [cls, colors] of Object.entries(COLORS)) {
+      if (col.classList.contains(cls)) return colors[0];
+    }
+    return DEFAULT_COLOR;
+  }
+
+  // Draw LEFT side connectors (each column connects to the next closer to center)
+  for (let ci = 0; ci < leftCols.length - 1; ci++) {
+    const col1 = leftCols[ci];      // feeder
+    const col2 = leftCols[ci + 1]; // receiver
+    const slots1 = [...col1.querySelectorAll('.bk-slot')];
+    const slots2 = [...col2.querySelectorAll('.bk-slot')];
+    const color  = colColor(col1);
+    const ratio  = slots1.length > 0 && slots2.length > 0 ? Math.round(slots1.length / slots2.length) : 1;
+
+    slots2.forEach((nextSlot, i) => {
+      const group = slots1.slice(i * ratio, (i + 1) * ratio);
+      if (group.length < 2) {
+        // 1-to-1: just draw horizontal line
+        if (group[0]) {
+          const y1 = getSlotCenterY(group[0]);
+          const x1 = getMatchRight(group[0]);
+          const x2 = getMatchLeft(nextSlot);
+          addLine(x1, y1, x2, y1, color, 0.55);
+        }
+        return;
+      }
+      const topSlot = group[0], botSlot = group[group.length - 1];
+      const y1 = getSlotCenterY(topSlot);
+      const y2 = getSlotCenterY(botSlot);
+      const yMid = (y1 + y2) / 2;
+      const x1R  = getMatchRight(topSlot);
+      const x2R  = getMatchRight(botSlot);
+      const xNL  = getMatchLeft(nextSlot);
+      const xNR  = getMatchRight(nextSlot); // used only for center
+      const xElbow = x1R + (xNL - x1R) * 0.45;
+      addPath(linePath(x1R,y1, x2R,y2, xElbow,yMid, xNL,yMid), color, 0.6);
+    });
+  }
+
+  // Connect last left column (SF left) → center Final card
+  if (leftCols.length > 0) {
+    const lastLeft = leftCols[leftCols.length - 1];
+    const sfSlots  = [...lastLeft.querySelectorAll('.bk-slot')];
+    const finalCard = centerEl ? centerEl.querySelector('.bk-final-card') : null;
+    if (finalCard) {
+      const fcRect = finalCard.getBoundingClientRect();
+      const xFinalL = fcRect.left - wRect.left;
+      const yFinalMid = fcRect.top - wRect.top + fcRect.height / 2;
+      if (sfSlots.length === 1) {
+        const y1 = getSlotCenterY(sfSlots[0]);
+        const x1 = getMatchRight(sfSlots[0]);
+        const xElbow = x1 + (xFinalL - x1) * 0.5;
+        addPath(`M${x1},${y1}H${xElbow}V${yFinalMid}H${xFinalL}`, '#fb923c', 0.65);
+      } else if (sfSlots.length > 1) {
+        const y1 = getSlotCenterY(sfSlots[0]);
+        const y2 = getSlotCenterY(sfSlots[sfSlots.length-1]);
+        const yMid = (y1+y2)/2;
+        const x1 = getMatchRight(sfSlots[0]);
+        const x2 = getMatchRight(sfSlots[sfSlots.length-1]);
+        const xElbow = x1 + (xFinalL - x1) * 0.45;
+        addPath(linePath(x1,y1,x2,y2,xElbow,yMid,xFinalL,yFinalMid), '#fb923c', 0.65);
+      }
+    }
+  }
+
+  // Draw RIGHT side connectors (each column connects to the next closer to center)
+  // rightCols[0] = SF right (closest to center), rightCols[last] = R32 right
+  for (let ci = 0; ci < rightCols.length - 1; ci++) {
+    const col1 = rightCols[ci + 1]; // feeder (farther from center)
+    const col2 = rightCols[ci];     // receiver (closer to center)
+    const slots1 = [...col1.querySelectorAll('.bk-slot')];
+    const slots2 = [...col2.querySelectorAll('.bk-slot')];
+    const color  = colColor(col1);
+    const ratio  = slots1.length > 0 && slots2.length > 0 ? Math.round(slots1.length / slots2.length) : 1;
+
+    slots2.forEach((nextSlot, i) => {
+      const group = slots1.slice(i * ratio, (i + 1) * ratio);
+      if (group.length < 2) {
+        if (group[0]) {
+          const y1 = getSlotCenterY(group[0]);
+          const x1 = getMatchLeft(group[0]);
+          const x2 = getMatchRight(nextSlot);
+          addLine(x1, y1, x2, y1, color, 0.55);
+        }
+        return;
+      }
+      const topSlot = group[0], botSlot = group[group.length - 1];
+      const y1 = getSlotCenterY(topSlot);
+      const y2 = getSlotCenterY(botSlot);
+      const yMid = (y1 + y2) / 2;
+      const x1L  = getMatchLeft(topSlot);
+      const x2L  = getMatchLeft(botSlot);
+      const xNR  = getMatchRight(nextSlot);
+      const xElbow = xNR + (x1L - xNR) * 0.45;
+      // Mirror of left: from right match → elbow on right side
+      addPath(`M${x1L},${y1}H${xElbow}V${y2}M${x2L},${y2}H${xElbow}M${xElbow},${yMid}H${xNR}`, color, 0.6);
+    });
+  }
+
+  // Connect SF right → center Final card
+  if (rightCols.length > 0) {
+    const firstRight = rightCols[0];
+    const sfRSlots   = [...firstRight.querySelectorAll('.bk-slot')];
+    const finalCard  = centerEl ? centerEl.querySelector('.bk-final-card') : null;
+    if (finalCard) {
+      const fcRect    = finalCard.getBoundingClientRect();
+      const xFinalR   = fcRect.right - wRect.left;
+      const yFinalMid = fcRect.top - wRect.top + fcRect.height / 2;
+      if (sfRSlots.length === 1) {
+        const y1 = getSlotCenterY(sfRSlots[0]);
+        const x1 = getMatchLeft(sfRSlots[0]);
+        const xElbow = xFinalR + (x1 - xFinalR) * 0.5;
+        addPath(`M${x1},${y1}H${xElbow}V${yFinalMid}H${xFinalR}`, '#fb923c', 0.65);
+      }
+    }
+  }
+}
+
+
+</script>
+</body>
+</html>
